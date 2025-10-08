@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://frj7ekisosu2"]
+
+[ext_resource type="Script" uid="uid://n2cumrh3s82n" path="res://scripts/tower_card.gd" id="1_6eq4w"]
+[ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="1_54lbk"]
+[ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="2_6eq4w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
+bg_color = Color(0, 0.0352941, 0, 0.588235)
+
+[node name="TowerCard" type="Panel"]
+custom_minimum_size = Vector2(0, 80)
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+script = ExtResource("1_6eq4w")
+
+[node name="TowerName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -76.0
+offset_right = 117.0
+offset_bottom = -35.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_54lbk")
+theme_override_font_sizes/font_size = 35
+text = "Meeple"
+
+[node name="TowerCost" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -34.0
+offset_right = -36.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_54lbk")
+theme_override_font_sizes/font_size = 30
+text = "15"
+horizontal_alignment = 2
+
+[node name="Bubble" type="Sprite2D" parent="."]
+position = Vector2(120, 62)
+texture = ExtResource("2_6eq4w")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
