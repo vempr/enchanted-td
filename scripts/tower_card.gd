@@ -16,10 +16,8 @@ func _ready() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			print("Left click on panel: " + GLOBAL.tower_name(tower))
 			ready_tower.emit(tower)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			print("Right click on panel: " + GLOBAL.tower_name(tower))
 			info_tower.emit(tower)
 
 
