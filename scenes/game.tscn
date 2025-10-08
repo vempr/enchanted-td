@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=17 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -7,7 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://cjnhlottewfnl" path="res://assets/art/orpheus.png" id="4_lbhrr"]
 [ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_p57ef"]
 [ext_resource type="Texture2D" uid="uid://c2fwtadvna8n2" path="res://assets/eye-closed.png" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://ccs0oyssarfsf" path="res://assets/art/meeple.png" id="6_gee14"]
 [ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://c35afvonkby0m" path="res://scenes/hud/tower_information.tscn" id="8_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://c3xgr1i4vlw8h" path="res://assets/art/heidi.png" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="11_dinhu"]
+[ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="12_kvuet"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -140,6 +145,90 @@ offset_bottom = 440.0
 theme_override_constants/separation = 10
 alignment = 1
 
+[node name="InformationPanel" type="Panel" parent="GameHUD"]
+unique_name_in_owner = true
+visible = false
+offset_left = 1543.0
+offset_top = 601.0
+offset_right = 1943.0
+offset_bottom = 1040.0
+
+[node name="Meeple" parent="GameHUD/InformationPanel" instance=ExtResource("8_0tnpc")]
+visible = false
+position = Vector2(200, 0)
+
+[node name="Sprite" type="Sprite2D" parent="GameHUD/InformationPanel/Meeple"]
+z_index = -1
+position = Vector2(-2, 200)
+rotation = 0.169297
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("6_gee14")
+
+[node name="Heidi" parent="GameHUD/InformationPanel" instance=ExtResource("8_0tnpc")]
+visible = false
+position = Vector2(200, 0)
+tower = 1
+
+[node name="Sprite" type="Sprite2D" parent="GameHUD/InformationPanel/Heidi"]
+z_index = -1
+position = Vector2(-31, 221)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("9_kvpfn")
+
+[node name="Orpheus" parent="GameHUD/InformationPanel" instance=ExtResource("8_0tnpc")]
+visible = false
+position = Vector2(200, 0)
+tower = 2
+
+[node name="Sprite" type="Sprite2D" parent="GameHUD/InformationPanel/Orpheus"]
+z_index = -1
+position = Vector2(14, 214)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_lbhrr")
+
+[node name="Beacon" parent="GameHUD/InformationPanel" instance=ExtResource("8_0tnpc")]
+visible = false
+position = Vector2(200, 0)
+tower = 3
+
+[node name="Sprite" type="Sprite2D" parent="GameHUD/InformationPanel/Beacon"]
+z_index = -1
+position = Vector2(2, 226)
+scale = Vector2(0.4, 0.452)
+texture = ExtResource("11_dinhu")
+
+[node name="Well" parent="GameHUD/InformationPanel" instance=ExtResource("8_0tnpc")]
+visible = false
+position = Vector2(200, 0)
+tower = 4
+
+[node name="Sprite" type="Sprite2D" parent="GameHUD/InformationPanel/Well"]
+z_index = -1
+position = Vector2(2, 212)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("12_kvuet")
+
+[node name="HideButton" type="Button" parent="GameHUD/InformationPanel"]
+layout_mode = 0
+offset_left = -17.0
+offset_top = -29.0
+offset_right = 18.0
+offset_bottom = 22.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = ExtResource("4_p57ef")
+theme_override_styles/disabled_mirrored = ExtResource("4_p57ef")
+theme_override_styles/disabled = ExtResource("4_p57ef")
+theme_override_styles/hover_pressed_mirrored = ExtResource("4_p57ef")
+theme_override_styles/hover_pressed = ExtResource("4_p57ef")
+theme_override_styles/hover_mirrored = ExtResource("4_p57ef")
+theme_override_styles/hover = ExtResource("4_p57ef")
+theme_override_styles/pressed_mirrored = ExtResource("4_p57ef")
+theme_override_styles/pressed = ExtResource("4_p57ef")
+theme_override_styles/normal_mirrored = ExtResource("4_p57ef")
+theme_override_styles/normal = ExtResource("4_p57ef")
+text = "x"
+
 [node name="Dialog" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="Panel" parent="Dialog"]
@@ -196,3 +285,5 @@ texture = ExtResource("4_lbhrr")
 position = Vector2(250, 46)
 scale = Vector2(2, 2)
 texture = ExtResource("7_u5sy4")
+
+[connection signal="pressed" from="GameHUD/InformationPanel/HideButton" to="GameHUD" method="_on_hide_button_pressed"]
