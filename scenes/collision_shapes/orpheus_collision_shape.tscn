@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://tts2ucvej5x0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chvwr"]
+radius = 57.1402
+
+[node name="OrpheusCollisionShape" type="CollisionShape2D"]
+shape = SubResource("CircleShape2D_chvwr")

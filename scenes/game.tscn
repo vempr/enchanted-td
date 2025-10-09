@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c3xgr1i4vlw8h" path="res://assets/art/heidi.png" id="9_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="11_dinhu"]
 [ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="12_kvuet"]
-[ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="14_trtic"]
+[ext_resource type="Script" uid="uid://buoly27gpdwp5" path="res://scripts/ingame_towers.gd" id="14_trtic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -294,10 +294,11 @@ texture = ExtResource("4_lbhrr")
 
 [node name="Towers" type="Node2D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("14_trtic")
 
-[node name="Tower" parent="Towers" instance=ExtResource("14_trtic")]
-
-[connection signal="tower_placed" from="." to="GameHUD" method="_on_game_tower_placed"]
+[connection signal="disable_tower_hitboxes" from="." to="Towers" method="_on_game_disable_tower_hitboxes"]
+[connection signal="enable_tower_hitboxes" from="." to="Towers" method="_on_game_enable_tower_hitboxes"]
+[connection signal="tower_bought" from="." to="GameHUD" method="_on_game_tower_bought"]
 [connection signal="toggled" from="GameHUD/TowerHUD/CheckPanelVisibilityButton" to="GameHUD" method="_on_check_panel_visibility_button_toggled"]
 [connection signal="mouse_entered" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_entered"]
 [connection signal="mouse_exited" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_exited"]

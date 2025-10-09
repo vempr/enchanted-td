@@ -1,7 +1,7 @@
 extends Node
 
 var PLAYER := {
-	"mana": 50,
+	"mana": 1000,
 }
 
 const RANGE_MULTIPLIER = 30

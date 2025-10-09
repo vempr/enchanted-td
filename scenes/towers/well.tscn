@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://ku1wq28vv7xb"]
+
+[ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_oa0qo"]
+[ext_resource type="Texture2D" uid="uid://batln3nyhlea" path="res://assets/towers/mana_well.png" id="2_ue7tu"]
+[ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="3_oa0qo"]
+[ext_resource type="PackedScene" uid="uid://bvytbo5ojifj1" path="res://scenes/collision_shapes/well_collision_shape.tscn" id="4_wksur"]
+
+[node name="Well" instance=ExtResource("1_oa0qo")]
+tower = 1
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_ue7tu")
+
+[node name="TowerArt" parent="TowerStats" index="8"]
+position = Vector2(323, 115)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_oa0qo")
+
+[node name="HideButton" parent="TowerStats" index="10"]
+layout_mode = 0
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = 1.0
+offset_top = 179.0
+offset_right = 36.0
+offset_bottom = 240.0
+grow_vertical = 1
+
+[node name="HitboxArea" parent="." index="2"]
+z_index = 2
+
+[node name="WellCollisionShape" parent="HitboxArea" index="0" instance=ExtResource("4_wksur")]
+unique_name_in_owner = true
+position = Vector2(-1, 0)
+
+[node name="UpgradeBars" parent="." index="3"]
+process_mode = 4
+z_index = 1
+mouse_filter = 2
+
+[node name="UpgradeBar1" parent="UpgradeBars" index="0"]
+mouse_filter = 2
+
+[node name="UpgradeBar2" parent="UpgradeBars" index="1"]
+mouse_filter = 2
+
+[node name="UpgradeBar3" parent="UpgradeBars" index="2"]
+mouse_filter = 2
+
+[connection signal="input_event" from="HitboxArea" to="." method="_on_hitbox_area_input_event"]
+[connection signal="mouse_entered" from="HitboxArea" to="." method="_on_hitbox_area_mouse_entered"]
+[connection signal="mouse_exited" from="HitboxArea" to="." method="_on_hitbox_area_mouse_exited"]

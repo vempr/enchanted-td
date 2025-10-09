@@ -3,9 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_nnv72"]
 [ext_resource type="Texture2D" uid="uid://ctsag2iekqrmv" path="res://assets/towers/meeple.png" id="2_gf6pm"]
 [ext_resource type="Texture2D" uid="uid://ccs0oyssarfsf" path="res://assets/art/meeple.png" id="3_tde2k"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_tde2k"]
-radius = 34.2345
+[ext_resource type="PackedScene" uid="uid://d1q82pru6hwmf" path="res://scenes/collision_shapes/meeple_collision_shape.tscn" id="4_f3jhe"]
 
 [node name="Meeple" instance=ExtResource("1_nnv72")]
 
@@ -13,9 +11,9 @@ radius = 34.2345
 texture = ExtResource("2_gf6pm")
 
 [node name="TowerArt" parent="TowerStats" index="8"]
-position = Vector2(525, 112)
+position = Vector2(323, 105)
 rotation = 0.0698132
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.26, 0.26)
 texture = ExtResource("3_tde2k")
 
 [node name="HideButton" parent="TowerStats" index="10"]
@@ -32,8 +30,8 @@ grow_vertical = 1
 [node name="HitboxArea" parent="." index="2"]
 z_index = 2
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="HitboxArea" index="0"]
-shape = SubResource("CircleShape2D_tde2k")
+[node name="MeepleCollisionShape" parent="HitboxArea" index="0" instance=ExtResource("4_f3jhe")]
+unique_name_in_owner = true
 
 [node name="UpgradeBars" parent="." index="3"]
 process_mode = 4

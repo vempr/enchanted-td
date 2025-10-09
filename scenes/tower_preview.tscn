@@ -1,33 +1,85 @@
-[gd_scene load_steps=7 format=3 uid="uid://b8fxiau5bkn3f"]
+[gd_scene load_steps=12 format=3 uid="uid://b8fxiau5bkn3f"]
 
 [ext_resource type="Texture2D" uid="uid://ctsag2iekqrmv" path="res://assets/towers/meeple.png" id="1_ipoq3"]
 [ext_resource type="Script" uid="uid://bp3yfq121dfrl" path="res://scripts/tower_preview.gd" id="2_knpjs"]
+[ext_resource type="PackedScene" uid="uid://ccyh4xin7gduu" path="res://scenes/collision_shapes/beacon_collision_shape.tscn" id="3_66q7i"]
 [ext_resource type="Texture2D" uid="uid://78tek3kk5dft" path="res://assets/towers/heidi.png" id="3_d2piq"]
 [ext_resource type="Texture2D" uid="uid://ckv4kjrksjmnb" path="res://assets/towers/orpheus.png" id="4_fedui"]
 [ext_resource type="Texture2D" uid="uid://cx7pffqcmnixq" path="res://assets/towers/hope_beacon.png" id="5_h10u1"]
+[ext_resource type="PackedScene" uid="uid://d1q82pru6hwmf" path="res://scenes/collision_shapes/meeple_collision_shape.tscn" id="6_fedui"]
 [ext_resource type="Texture2D" uid="uid://batln3nyhlea" path="res://assets/towers/mana_well.png" id="6_mc365"]
+[ext_resource type="PackedScene" uid="uid://byc6rc4rof7m4" path="res://scenes/collision_shapes/heidi_collision_shape.tscn" id="8_h10u1"]
+[ext_resource type="PackedScene" uid="uid://tts2ucvej5x0" path="res://scenes/collision_shapes/orpheus_collision_shape.tscn" id="9_mc365"]
+[ext_resource type="PackedScene" uid="uid://bvytbo5ojifj1" path="res://scenes/collision_shapes/well_collision_shape.tscn" id="11_j018j"]
 
 [node name="TowerPreview" type="Node2D"]
 z_index = 10
-scale = Vector2(2.5, 2.5)
 script = ExtResource("2_knpjs")
 
-[node name="Meeple" type="Sprite2D" parent="."]
+[node name="Beacon" type="Area2D" parent="."]
 visible = false
-texture = ExtResource("1_ipoq3")
 
-[node name="Heidi" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("3_d2piq")
-
-[node name="Orpheus" type="Sprite2D" parent="."]
-visible = false
-texture = ExtResource("4_fedui")
-
-[node name="Beacon" type="Sprite2D" parent="."]
-visible = false
+[node name="BeaconSprite" type="Sprite2D" parent="Beacon"]
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("5_h10u1")
 
-[node name="Well" type="Sprite2D" parent="."]
+[node name="BeaconCollisionShape" parent="Beacon" instance=ExtResource("3_66q7i")]
+unique_name_in_owner = true
 visible = false
+
+[node name="Meeple" type="Area2D" parent="."]
+visible = false
+
+[node name="MeepleSprite" type="Sprite2D" parent="Meeple"]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_ipoq3")
+
+[node name="MeepleCollisionShape" parent="Meeple" instance=ExtResource("6_fedui")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Heidi" type="Area2D" parent="."]
+visible = false
+
+[node name="HeidiSprite" type="Sprite2D" parent="Heidi"]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_d2piq")
+
+[node name="HeidiCollisionShape" parent="Heidi" instance=ExtResource("8_h10u1")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Orpheus" type="Area2D" parent="."]
+visible = false
+
+[node name="OrpheusSprite" type="Sprite2D" parent="Orpheus"]
+position = Vector2(-1, -1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_fedui")
+
+[node name="OrpheusCollisionShape" parent="Orpheus" instance=ExtResource("9_mc365")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Well" type="Area2D" parent="."]
+visible = false
+
+[node name="WellSprite" type="Sprite2D" parent="Well"]
+position = Vector2(1, 0)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("6_mc365")
+
+[node name="WellCollisionShape" parent="Well" instance=ExtResource("11_j018j")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="area_entered" from="Beacon" to="." method="_on_beacon_area_entered"]
+[connection signal="area_exited" from="Beacon" to="." method="_on_beacon_area_exited"]
+[connection signal="area_entered" from="Meeple" to="." method="_on_meeple_area_entered"]
+[connection signal="area_exited" from="Meeple" to="." method="_on_meeple_area_exited"]
+[connection signal="area_entered" from="Heidi" to="." method="_on_heidi_area_entered"]
+[connection signal="area_exited" from="Heidi" to="." method="_on_heidi_area_exited"]
+[connection signal="area_entered" from="Orpheus" to="." method="_on_orpheus_area_entered"]
+[connection signal="area_exited" from="Orpheus" to="." method="_on_orpheus_area_exited"]
+[connection signal="area_entered" from="Well" to="." method="_on_well_area_entered"]
+[connection signal="area_exited" from="Well" to="." method="_on_well_area_exited"]

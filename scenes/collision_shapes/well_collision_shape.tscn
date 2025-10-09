@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvytbo5ojifj1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r285"]
+size = Vector2(78, 76)
+
+[node name="WellCollisionShape" type="CollisionShape2D"]
+shape = SubResource("RectangleShape2D_3r285")

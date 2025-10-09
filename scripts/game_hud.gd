@@ -4,11 +4,10 @@ signal preview_tower
 
 @onready var towers_container: VBoxContainer = %TowersContainer
 @onready var information_panel: Panel = %InformationPanel
-var TowerPreviewScene := preload("res://scenes/tower_preview.tscn")
 var TowerCardScene := preload("res://scenes/hud/tower_card.tscn")
 var TowerInformationScene := preload("res://scenes/hud/tower_information.tscn")
 var last_information_scene: Node2D
-var last_tower_preview_scene: Node2D
+var tower_cards = []
 
 
 func _ready() -> void:
@@ -20,6 +19,7 @@ func _ready() -> void:
 		card.ready_tower.connect(_on_ready_tower)
 		card.info_tower.connect(_on_info_tower)
 
+		tower_cards.append(card)
 		towers_container.add_child(card)
 
 
@@ -28,14 +28,6 @@ func _process(_delta: float) -> void:
 
 
 func _on_ready_tower(tower) -> void:
-	if last_tower_preview_scene:
-		last_tower_preview_scene.queue_free()
-	
-	var tower_preview = TowerPreviewScene.instantiate()
-	tower_preview.tower = tower
-	
-	last_tower_preview_scene = tower_preview
-	add_child(tower_preview)
 	preview_tower.emit(tower)
 
 
@@ -60,5 +52,9 @@ func _on_check_panel_visibility_button_toggled(toggled_on: bool) -> void:
 		%TowersPanel.visible = true
 
 
-func _on_game_tower_placed() -> void:
-	last_tower_preview_scene.queue_free()
+func _on_game_tower_bought() -> void:
+	var mana = GLOBAL.PLAYER.mana
+	for i in len(GLOBAL.TOWER_COSTS):
+		if mana - GLOBAL.TOWER_COSTS[i] < 0:
+			tower_cards[i].modulate.a = 0.5
+			tower_cards[i].mouse_filter = 2

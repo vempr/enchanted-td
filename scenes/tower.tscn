@@ -10,11 +10,13 @@
 script = ExtResource("1_85u2j")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 scale = Vector2(2.5, 2.5)
 
 [node name="TowerStats" type="Panel" parent="."]
 unique_name_in_owner = true
 visible = false
+z_index = 5
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -204,6 +206,7 @@ text = "Buy"
 metadata/_edit_use_anchors_ = true
 
 [node name="TowerArt" type="Sprite2D" parent="TowerStats"]
+unique_name_in_owner = true
 z_index = -1
 
 [node name="Bubble" type="Sprite2D" parent="TowerStats"]
@@ -258,19 +261,21 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(5, 5)
 layout_mode = 2
-color = Color(0, 0.788235, 0, 0.588235)
+color = Color(0, 0.788235, 0, 0.392157)
 
 [node name="UpgradeBar2" type="ColorRect" parent="UpgradeBars"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(5, 5)
 layout_mode = 2
-color = Color(0, 0.788235, 0, 0.588235)
+color = Color(0, 0.788235, 0, 0.392157)
 
 [node name="UpgradeBar3" type="ColorRect" parent="UpgradeBars"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(5, 5)
 layout_mode = 2
-color = Color(0, 0.788235, 0, 0.588235)
+color = Color(0, 0.788235, 0, 0.392157)
 
 [connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]
