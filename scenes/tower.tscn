@@ -1,0 +1,276 @@
+[gd_scene load_steps=6 format=3 uid="uid://d3r16mar72tkq"]
+
+[ext_resource type="Script" uid="uid://b7coxip0khtk" path="res://scripts/tower.gd" id="1_85u2j"]
+[ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ay4al"]
+[ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="3_ktxwe"]
+[ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="3_qrbg1"]
+[ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_jfguu"]
+
+[node name="Tower" type="Node2D"]
+script = ExtResource("1_85u2j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+
+[node name="TowerStats" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -323.0
+offset_top = -337.0
+offset_right = 323.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Upgrade" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = -0.0553191
+anchor_right = 0.5
+anchor_bottom = -0.0553191
+offset_left = -111.0
+offset_top = -15.0
+offset_right = 111.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 50
+text = "Orpheus"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="UpgradeCost" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.647059
+anchor_top = 0.319149
+anchor_right = 0.647059
+anchor_bottom = 0.319149
+offset_left = -111.0
+offset_top = -20.0
+offset_right = 111.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.788235, 1, 1)
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 50
+text = "100"
+metadata/_edit_use_anchors_ = true
+
+[node name="UpgradeBefore" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -106.0
+offset_right = 394.0
+offset_bottom = 107.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 20
+text = "Arcane Blast -> Mana Burst
++5DPH, +AOE, -Firing Rate"
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Arrow" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.422601
+anchor_top = 0.278723
+anchor_right = 0.577399
+anchor_bottom = 0.721277
+offset_left = -49.0
+offset_top = -50.5
+offset_right = 49.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 50
+text = "---->"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="UpgradeAfter" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -394.0
+offset_top = -70.0
+offset_right = -20.0
+offset_bottom = 71.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 20
+text = "Arcane Blast -> Mana Burst
++5DPH, +AOE, -Firing Rate"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DisabledButton" type="Button" parent="TowerStats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.398607
+anchor_top = 0.931915
+anchor_right = 0.599845
+anchor_bottom = 0.970213
+offset_left = -53.5
+offset_top = -44.0
+offset_right = 53.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 30
+disabled = true
+text = "Insufficient funds"
+metadata/_edit_use_anchors_ = true
+
+[node name="MaxButton" type="Button" parent="TowerStats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2887
+anchor_top = 0.931915
+anchor_right = 0.709752
+anchor_bottom = 0.970213
+offset_left = -53.5
+offset_top = -44.0
+offset_right = 53.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 30
+disabled = true
+text = "Tower has been maxed out!"
+metadata/_edit_use_anchors_ = true
+
+[node name="BuyButton" type="Button" parent="TowerStats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.395511
+anchor_top = 0.931915
+anchor_right = 0.602941
+anchor_bottom = 0.970213
+offset_left = -53.5
+offset_top = -44.0
+offset_right = 53.5
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = ExtResource("3_qrbg1")
+theme_override_styles/disabled_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/disabled = ExtResource("3_qrbg1")
+theme_override_styles/hover_pressed_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/hover_pressed = ExtResource("3_qrbg1")
+theme_override_styles/hover_mirrored = ExtResource("4_jfguu")
+theme_override_styles/hover = ExtResource("3_qrbg1")
+theme_override_styles/pressed_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/pressed = ExtResource("3_qrbg1")
+theme_override_styles/normal_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/normal = ExtResource("3_qrbg1")
+text = "Buy"
+metadata/_edit_use_anchors_ = true
+
+[node name="TowerArt" type="Sprite2D" parent="TowerStats"]
+z_index = -1
+
+[node name="Bubble" type="Sprite2D" parent="TowerStats"]
+unique_name_in_owner = true
+position = Vector2(282, 80)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_ktxwe")
+
+[node name="HideButton" type="Button" parent="TowerStats"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_right = 39.0
+offset_bottom = 5.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/focus = ExtResource("4_jfguu")
+theme_override_styles/disabled_mirrored = ExtResource("4_jfguu")
+theme_override_styles/disabled = ExtResource("4_jfguu")
+theme_override_styles/hover_pressed_mirrored = ExtResource("4_jfguu")
+theme_override_styles/hover_pressed = ExtResource("4_jfguu")
+theme_override_styles/hover_mirrored = ExtResource("4_jfguu")
+theme_override_styles/hover = ExtResource("4_jfguu")
+theme_override_styles/pressed_mirrored = ExtResource("4_jfguu")
+theme_override_styles/pressed = ExtResource("4_jfguu")
+theme_override_styles/normal_mirrored = ExtResource("4_jfguu")
+theme_override_styles/normal = ExtResource("4_jfguu")
+text = "x"
+
+[node name="HitboxArea" type="Area2D" parent="."]
+
+[node name="UpgradeBars" type="HBoxContainer" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(20, 5)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.5
+offset_top = -2.5
+offset_right = 18.5
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="UpgradeBar1" type="ColorRect" parent="UpgradeBars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+color = Color(0, 0.788235, 0, 0.588235)
+
+[node name="UpgradeBar2" type="ColorRect" parent="UpgradeBars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+color = Color(0, 0.788235, 0, 0.588235)
+
+[node name="UpgradeBar3" type="ColorRect" parent="UpgradeBars"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+color = Color(0, 0.788235, 0, 0.588235)
+
+[connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]

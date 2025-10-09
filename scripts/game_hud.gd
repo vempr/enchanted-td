@@ -23,6 +23,10 @@ func _ready() -> void:
 		towers_container.add_child(card)
 
 
+func _process(_delta: float) -> void:
+	%ManaLabel.text = str(GLOBAL.PLAYER.mana)
+
+
 func _on_ready_tower(tower) -> void:
 	if last_tower_preview_scene:
 		last_tower_preview_scene.queue_free()

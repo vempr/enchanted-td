@@ -1,5 +1,11 @@
 extends Node
 
+var PLAYER := {
+	"mana": 50,
+}
+
+const RANGE_MULTIPLIER = 30
+
 enum TOWER { MEEPLE, HEIDI, ORPHEUS, BEACON, WELL }
 
 const TOWER_COSTS := {
@@ -12,7 +18,7 @@ const TOWER_COSTS := {
 
 const TOWER_INTRODUCTIONS := {
 	TOWER.MEEPLE: "A loyal novice meeple who throws fire with surprising accuracy. Cheap, cheerful, and your first line of defense.",
-	TOWER.HEIDI: "A cunning raccoon witch who casts densely packed photons that explode on impact. Deadly against groups.",
+	TOWER.HEIDI: "A cunning raccoon witch who casts hexed acorns that explode on impact. Deadly against groups.",
 	TOWER.ORPHEUS: "An ancient dinosaur mage whose devastating spells shake the battlefield. Pricey but unstoppable.",
 	TOWER.BEACON: "H.O.P.E: A magical beacon that channels energy, inspiring nearby towers to fight harder. Stands for Harmony Of Protection & Energy.",
 	TOWER.WELL: "A mystical mana well, bubbling with pure magical energy. Generates mana over time."
@@ -25,6 +31,59 @@ const TOWER_STATS := {
 	TOWER.BEACON: "Buff stacking: Does not stack with other Beacons\nUpgrade scaling: Attack speed, damage, range bonuses applied additively",
 	TOWER.WELL: "Base generation: 1.0 mana/sec\nEffects: No damage or attack ability"
 }
+
+const TOWER_UPGRADES := {
+	TOWER.MEEPLE: [
+		{"name": "Ember Toss", "type": "damage", "damage": 2, "firing_rate": 1.0, "range": 3, "aoe_radius": 0, "cost": 0},
+		{"name": "Spark Burst", "type": "damage", "damage": 3, "firing_rate": 1.2, "range": 3.5, "aoe_radius": 0, "cost": 20},
+		{"name": "Flare Lobber", "type": "damage", "damage": 4, "firing_rate": 1.4, "range": 4, "aoe_radius": 1, "cost": 40}
+	],
+	
+	TOWER.HEIDI: [
+		{"name": "Hexed Acorns", "type": "damage", "damage": 4, "firing_rate": 0.8, "range": 5, "aoe_radius": 1, "cost": 0},
+		{"name": "Densely Packed Photons", "type": "damage", "damage": 6, "firing_rate": 0.9, "range": 5.5, "aoe_radius": 1.5, "cost": 70},
+		{"name": "Lunar Convergence", "type": "damage", "damage": 8, "firing_rate": 1.0, "range": 6, "aoe_radius": 2, "cost": 100}
+	],
+	
+	TOWER.ORPHEUS: [
+		{"name": "Arcane Blast", "type": "damage", "damage": 15, "firing_rate": 0.5, "range": 7, "aoe_radius": 2, "cost": 0},
+		{"name": "Mana Burst", "type": "damage", "damage": 20, "firing_rate": 0.55, "range": 7.5, "aoe_radius": 2.5, "cost": 300},
+		{"name": "Cosmic Mana Bomb", "type": "damage", "damage": 30, "firing_rate": 0.6, "range": 8, "aoe_radius": 3, "cost": 450}
+	],
+	
+	TOWER.BEACON: [
+		{"name": "Glow Beacon", "type": "buff", "buff_rate": 0.10, "buff_damage": 0.0, "effect_radius": 4, "cost": 0},
+		{"name": "Shine Beacon", "type": "buff", "buff_rate": 0.15, "buff_damage": 0.10, "effect_radius": 4, "cost": 120},
+		{"name": "Radiant Beacon", "type": "buff", "buff_rate": 0.20, "buff_damage": 0.20, "effect_radius": 5, "cost": 180}
+	],
+	
+	TOWER.WELL: [
+		{"name": "Mana Trickle", "type": "generator", "mana_gen": 1.0, "cost": 0},
+		{"name": "Mana Stream", "type": "generator", "mana_gen": 1.4, "cost": 100},
+		{"name": "Aether Surge", "type": "generator", "mana_gen": 1.8, "cost": 150}
+	]
+}
+
+
+func upgrade_stats_to_string(upgrade: Dictionary) -> String:
+	var parts := []
+	match upgrade.get("type", ""):
+		"damage":
+			parts.append("Damage: %s" % upgrade.get("damage", 0))
+			parts.append("Firing rate: %s/sec" % upgrade.get("firing_rate", 0))
+			parts.append("Range: %s" % upgrade.get("range", 0))
+			if upgrade.get("aoe_radius", 0) > 0:
+				parts.append("AoE Radius: %s" % upgrade.get("aoe_radius", 0))
+		"buff":
+			if upgrade.get("buff_rate", 0) > 0:
+				parts.append("Buff Rate: +%s%% firing rate" % int(upgrade["buff_rate"] * 100))
+			if upgrade.get("buff_damage", 0) > 0:
+				parts.append("Buff Damage: +%s%% damage" % int(upgrade["buff_damage"] * 100))
+			parts.append("Effect Radius: %s" % upgrade.get("effect_radius", 0))
+		"generator":
+			parts.append("Mana Generation: %s mana/sec" % upgrade.get("mana_gen", 0))
+	
+	return "\n".join(parts)
 
 
 func tower_name(tower: TOWER) -> String:

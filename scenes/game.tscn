@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=18 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c3xgr1i4vlw8h" path="res://assets/art/heidi.png" id="9_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="11_dinhu"]
 [ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="12_kvuet"]
+[ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="14_trtic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -72,6 +73,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("7_u5sy4")
 
 [node name="ManaLabel" type="Label" parent="GameHUD"]
+unique_name_in_owner = true
 offset_left = 287.0
 offset_top = 10.0
 offset_right = 376.0
@@ -292,6 +294,8 @@ texture = ExtResource("4_lbhrr")
 
 [node name="Towers" type="Node2D" parent="."]
 unique_name_in_owner = true
+
+[node name="Tower" parent="Towers" instance=ExtResource("14_trtic")]
 
 [connection signal="tower_placed" from="." to="GameHUD" method="_on_game_tower_placed"]
 [connection signal="toggled" from="GameHUD/TowerHUD/CheckPanelVisibilityButton" to="GameHUD" method="_on_check_panel_visibility_button_toggled"]
