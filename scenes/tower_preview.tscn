@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ckv4kjrksjmnb" path="res://assets/towers/orpheus.png" id="4_fedui"]
 [ext_resource type="Texture2D" uid="uid://cx7pffqcmnixq" path="res://assets/towers/hope_beacon.png" id="5_h10u1"]
 [ext_resource type="PackedScene" uid="uid://d1q82pru6hwmf" path="res://scenes/collision_shapes/meeple_collision_shape.tscn" id="6_fedui"]
-[ext_resource type="Texture2D" uid="uid://batln3nyhlea" path="res://assets/towers/mana_well.png" id="6_mc365"]
+[ext_resource type="Texture2D" uid="uid://cqs2ufj4u8c5y" path="res://assets/towers/mana_well.png" id="6_mc365"]
 [ext_resource type="PackedScene" uid="uid://byc6rc4rof7m4" path="res://scenes/collision_shapes/heidi_collision_shape.tscn" id="8_h10u1"]
 [ext_resource type="PackedScene" uid="uid://tts2ucvej5x0" path="res://scenes/collision_shapes/orpheus_collision_shape.tscn" id="9_mc365"]
 [ext_resource type="PackedScene" uid="uid://bvytbo5ojifj1" path="res://scenes/collision_shapes/well_collision_shape.tscn" id="11_j018j"]

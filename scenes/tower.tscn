@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://d3r16mar72tkq"]
+[gd_scene load_steps=8 format=3 uid="uid://d3r16mar72tkq"]
 
 [ext_resource type="Script" uid="uid://b7coxip0khtk" path="res://scripts/tower.gd" id="1_85u2j"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ay4al"]
@@ -6,16 +6,20 @@
 [ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="3_qrbg1"]
 [ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_jfguu"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jfguu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85u2j"]
+
 [node name="Tower" type="Node2D"]
 script = ExtResource("1_85u2j")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
+z_index = 1
 scale = Vector2(2.5, 2.5)
 
 [node name="TowerStats" type="Panel" parent="."]
 unique_name_in_owner = true
-visible = false
 z_index = 5
 anchors_preset = 7
 anchor_left = 0.5
@@ -48,6 +52,26 @@ theme_override_font_sizes/font_size = 50
 text = "Orpheus"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Stats" type="Label" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -107.0
+offset_top = -27.0
+offset_right = -7.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.588235)
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="UpgradeCost" type="Label" parent="TowerStats"]
 unique_name_in_owner = true
@@ -239,6 +263,31 @@ theme_override_styles/normal_mirrored = ExtResource("4_jfguu")
 theme_override_styles/normal = ExtResource("4_jfguu")
 text = "x"
 
+[node name="DeleteButton" type="Button" parent="TowerStats"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 15.0
+offset_right = 214.0
+offset_bottom = 55.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("2_ay4al")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = ExtResource("3_qrbg1")
+theme_override_styles/disabled_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/disabled = ExtResource("3_qrbg1")
+theme_override_styles/hover_pressed_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/hover_pressed = ExtResource("3_qrbg1")
+theme_override_styles/hover_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/hover = ExtResource("3_qrbg1")
+theme_override_styles/pressed_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/pressed = ExtResource("3_qrbg1")
+theme_override_styles/normal_mirrored = ExtResource("3_qrbg1")
+theme_override_styles/normal = ExtResource("3_qrbg1")
+text = "Retire (+)"
+
 [node name="HitboxArea" type="Area2D" parent="."]
 
 [node name="UpgradeBars" type="HBoxContainer" parent="."]
@@ -277,5 +326,23 @@ custom_minimum_size = Vector2(5, 5)
 layout_mode = 2
 color = Color(0, 0.788235, 0, 0.392157)
 
+[node name="BuffArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="BuffAreaCS" type="CollisionShape2D" parent="BuffArea"]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_jfguu")
+
+[node name="BufferArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="BufferAreaCS" type="CollisionShape2D" parent="BufferArea"]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_85u2j")
+
 [connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]
+[connection signal="pressed" from="TowerStats/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="area_entered" from="BufferArea" to="." method="_on_buffer_area_area_entered"]

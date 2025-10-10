@@ -65,55 +65,53 @@ func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 
 
-func overlap(area) -> void:
-	print(area)
+func overlap() -> void:
 	towers_overlapping = true
 	tower_overlapping.emit()
 	queue_redraw()
 
 
-func unoverlap(area) -> void:
-	print(area)
+func unoverlap() -> void:
 	towers_overlapping = false
 	tower_unoverlapping.emit()
 	queue_redraw()
 
 
-func _on_beacon_area_entered(area: Area2D) -> void:
-	overlap(area)
+func _on_beacon_area_entered(_area: Area2D) -> void:
+	overlap()
 
 
-func _on_beacon_area_exited(area: Area2D) -> void:
-	unoverlap(area)
+func _on_beacon_area_exited(_area: Area2D) -> void:
+	unoverlap()
 
 
-func _on_meeple_area_entered(area: Area2D) -> void:
-	overlap(area)
+func _on_meeple_area_entered(_area: Area2D) -> void:
+	overlap()
 
 
-func _on_meeple_area_exited(area: Area2D) -> void:
-	unoverlap(area)
+func _on_meeple_area_exited(_area: Area2D) -> void:
+	unoverlap()
 
 
-func _on_heidi_area_entered(area: Area2D) -> void:
-	overlap(area)
+func _on_heidi_area_entered(_area: Area2D) -> void:
+	overlap()
 
 
-func _on_heidi_area_exited(area: Area2D) -> void:
-	unoverlap(area)
+func _on_heidi_area_exited(_area: Area2D) -> void:
+	unoverlap()
 
 
-func _on_orpheus_area_entered(area: Area2D) -> void:
-	overlap(area)
+func _on_orpheus_area_entered(_area: Area2D) -> void:
+	overlap()
 
 
-func _on_orpheus_area_exited(area: Area2D) -> void:
-	unoverlap(area)
+func _on_orpheus_area_exited(_area: Area2D) -> void:
+	unoverlap()
 
 
-func _on_well_area_entered(area: Area2D) -> void:
-	overlap(area)
+func _on_well_area_entered(_area: Area2D) -> void:
+	overlap()
 
 
-func _on_well_area_exited(area: Area2D) -> void:
-	unoverlap(area)
+func _on_well_area_exited(_area: Area2D) -> void:
+	unoverlap()

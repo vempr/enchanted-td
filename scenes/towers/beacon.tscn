@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccyh4xin7gduu" path="res://scenes/collision_shapes/beacon_collision_shape.tscn" id="4_1sihw"]
 
 [node name="Beacon" instance=ExtResource("1_1sihw")]
-tower = 1
+tower = 3
 
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_3r285")

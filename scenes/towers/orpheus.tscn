@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://tts2ucvej5x0" path="res://scenes/collision_shapes/orpheus_collision_shape.tscn" id="4_chvwr"]
 
 [node name="Orpheus" instance=ExtResource("1_chvwr")]
-tower = 1
+tower = 2
 
 [node name="Sprite2D" parent="." index="0"]
 unique_name_in_owner = false

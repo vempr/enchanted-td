@@ -1,7 +1,7 @@
 extends Node
 
 var PLAYER := {
-	"mana": 1000,
+	"mana": 1000.0,
 }
 
 const RANGE_MULTIPLIER = 30
@@ -52,9 +52,9 @@ const TOWER_UPGRADES := {
 	],
 	
 	TOWER.BEACON: [
-		{"name": "Glow Beacon", "type": "buff", "buff_rate": 0.10, "buff_damage": 0.0, "effect_radius": 4, "cost": 0},
-		{"name": "Shine Beacon", "type": "buff", "buff_rate": 0.15, "buff_damage": 0.10, "effect_radius": 4, "cost": 120},
-		{"name": "Radiant Beacon", "type": "buff", "buff_rate": 0.20, "buff_damage": 0.20, "effect_radius": 5, "cost": 180}
+		{"name": "Glow Beacon", "type": "buff", "buff_rate": 0.10, "buff_damage": 0.0, "effect_radius": 5, "cost": 0},
+		{"name": "Shine Beacon", "type": "buff", "buff_rate": 0.15, "buff_damage": 0.10, "effect_radius": 5, "cost": 120},
+		{"name": "Radiant Beacon", "type": "buff", "buff_rate": 0.20, "buff_damage": 0.20, "effect_radius": 6, "cost": 180}
 	],
 	
 	TOWER.WELL: [
@@ -84,6 +84,9 @@ func upgrade_stats_to_string(upgrade: Dictionary) -> String:
 			parts.append("Mana Generation: %s mana/sec" % upgrade.get("mana_gen", 0))
 	
 	return "\n".join(parts)
+
+
+var selected_tower_stats: Node = null
 
 
 func tower_name(tower: TOWER) -> String:

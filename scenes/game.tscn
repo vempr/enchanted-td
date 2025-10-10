@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=32 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -27,6 +27,54 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trtic"]
+size = Vector2(219, 1157)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir15t"]
+size = Vector2(897, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca42v"]
+size = Vector2(88, 369.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rysoc"]
+size = Vector2(439, 96.9688)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvqc"]
+size = Vector2(100, 607.484)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
+size = Vector2(466.5, 99.7422)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kice"]
+size = Vector2(101, 407)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5newe"]
+size = Vector2(348.625, 106.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_trtic"]
+radius = 98.4338
+height = 412.629
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ir15t"]
+radius = 115.117
+height = 412.629
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ca42v"]
+radius = 120.102
+height = 412.629
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rysoc"]
+radius = 109.994
+height = 412.629
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ssvqc"]
+radius = 109.994
+height = 412.629
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_264po"]
+radius = 123.24
+height = 412.629
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_lnu2h")
@@ -296,10 +344,76 @@ texture = ExtResource("4_lbhrr")
 unique_name_in_owner = true
 script = ExtResource("14_trtic")
 
+[node name="NoTowerArea" type="Area2D" parent="."]
+
+[node name="CastleCS" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(99.5, 568.5)
+shape = SubResource("RectangleShape2D_trtic")
+
+[node name="PathCS1" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(658.5, 511.5)
+shape = SubResource("RectangleShape2D_ir15t")
+
+[node name="PathCS2" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1074, 357.125)
+shape = SubResource("RectangleShape2D_ca42v")
+
+[node name="PathCS3" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1260, 209.516)
+shape = SubResource("RectangleShape2D_rysoc")
+
+[node name="PathCS4" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1441, 483.258)
+shape = SubResource("RectangleShape2D_ssvqc")
+
+[node name="PathCS5" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1644.75, 751)
+shape = SubResource("RectangleShape2D_264po")
+
+[node name="PathCS6" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1850.5, 575.5)
+shape = SubResource("RectangleShape2D_1kice")
+
+[node name="PathCS7" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(1989.69, 399)
+shape = SubResource("RectangleShape2D_5newe")
+
+[node name="RiverCS1" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(649, 42)
+rotation = 0.443823
+shape = SubResource("CapsuleShape2D_trtic")
+
+[node name="RiverCS2" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(605, 232)
+rotation = 3.21981
+shape = SubResource("CapsuleShape2D_ir15t")
+
+[node name="RiverCS3" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(597, 395)
+rotation = 3.14279
+shape = SubResource("CapsuleShape2D_ca42v")
+
+[node name="RiverCS4" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(615, 640)
+rotation = 3.02831
+shape = SubResource("CapsuleShape2D_rysoc")
+
+[node name="RiverCS5" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(652, 918)
+rotation = -0.0471752
+shape = SubResource("CapsuleShape2D_ssvqc")
+
+[node name="RiverCS6" type="CollisionShape2D" parent="NoTowerArea"]
+position = Vector2(656, 1122)
+rotation = -0.0471752
+shape = SubResource("CapsuleShape2D_264po")
+
 [connection signal="disable_tower_hitboxes" from="." to="Towers" method="_on_game_disable_tower_hitboxes"]
 [connection signal="enable_tower_hitboxes" from="." to="Towers" method="_on_game_enable_tower_hitboxes"]
 [connection signal="tower_bought" from="." to="GameHUD" method="_on_game_tower_bought"]
+[connection signal="tower_bought" from="." to="Towers" method="_on_game_tower_bought"]
 [connection signal="toggled" from="GameHUD/TowerHUD/CheckPanelVisibilityButton" to="GameHUD" method="_on_check_panel_visibility_button_toggled"]
 [connection signal="mouse_entered" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_entered"]
 [connection signal="mouse_exited" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_exited"]
 [connection signal="pressed" from="GameHUD/InformationPanel/HideButton" to="GameHUD" method="_on_hide_button_pressed"]
+[connection signal="update" from="Towers" to="GameHUD" method="_on_towers_update"]

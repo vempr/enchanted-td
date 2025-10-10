@@ -11,6 +11,8 @@ var tower_cards = []
 
 
 func _ready() -> void:
+	%ManaLabel.text = str(GLOBAL.PLAYER.mana)
+	
 	for tower_enum in GLOBAL.TOWER.values():
 		var card = TowerCardScene.instantiate()
 		card.tower = tower_enum
@@ -23,17 +25,17 @@ func _ready() -> void:
 		towers_container.add_child(card)
 
 
-func _process(_delta: float) -> void:
-	%ManaLabel.text = str(GLOBAL.PLAYER.mana)
-
-
 func _on_ready_tower(tower) -> void:
 	preview_tower.emit(tower)
 
 
 func _on_info_tower(tower) -> void:
-	information_panel.visible = true
+	if last_information_scene == get_node("InformationPanel/" + GLOBAL.tower_name(tower)):
+		last_information_scene.visible = !last_information_scene.visible
+		information_panel.visible = !information_panel.visible
+		return
 	
+	information_panel.visible = true
 	if last_information_scene:
 		last_information_scene.visible = false
 	
@@ -52,9 +54,22 @@ func _on_check_panel_visibility_button_toggled(toggled_on: bool) -> void:
 		%TowersPanel.visible = true
 
 
-func _on_game_tower_bought() -> void:
+func update_mana_count() -> void:
 	var mana = GLOBAL.PLAYER.mana
+	%ManaLabel.text = str(snapped(mana, 0.1))
+	
 	for i in len(GLOBAL.TOWER_COSTS):
 		if mana - GLOBAL.TOWER_COSTS[i] < 0:
 			tower_cards[i].modulate.a = 0.5
 			tower_cards[i].mouse_filter = 2
+		else:
+			tower_cards[i].modulate.a = 1.0
+			tower_cards[i].mouse_filter = 0
+
+
+func _on_game_tower_bought(_selected_tower) -> void:
+	update_mana_count()
+
+
+func _on_towers_update() -> void:
+	update_mana_count()
