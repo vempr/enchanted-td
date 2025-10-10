@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bkgkvaje5oxvw"]
+
+[ext_resource type="PackedScene" uid="uid://kdgfe10gt3oq" path="res://scenes/enemy.tscn" id="1_3jog6"]
+[ext_resource type="Texture2D" uid="uid://cb256ajqqde88" path="res://assets/enemies/goliath.png" id="2_3jog6"]
+[ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="3_5nb2d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
+radius = 41.0
+
+[node name="Goliath" instance=ExtResource("1_3jog6")]
+z_index = 4
+enemy = 3
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_3jog6")
+
+[node name="Mana" parent="EnemyStats" index="2"]
+anchor_left = 0.547222
+
+[node name="TowerArt" parent="EnemyStats" index="4"]
+position = Vector2(247, 90)
+scale = Vector2(0.186, 0.179)
+texture = ExtResource("3_5nb2d")
+
+[node name="HitboxArea" parent="." index="2"]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" index="0"]
+shape = SubResource("CircleShape2D_gn1yj")

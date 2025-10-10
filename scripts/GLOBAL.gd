@@ -91,3 +91,46 @@ var selected_tower_stats: Node = null
 
 func tower_name(tower: TOWER) -> String:
 	return TOWER.keys()[tower].capitalize()
+
+
+# Enemies
+
+enum ENEMY { MINIMEEPLE, EEPLE, ICICLE, GOLIATH, OLIVE }
+
+const ENEMIES := {
+	ENEMY.MINIMEEPLE: {
+		"name": "Minimeeple",
+		"health": 6,
+		"speed": 120,
+		"mana": 2,
+		"description": "Tiny meeples. Weak individually, but dangerous in swarms."
+	},
+	ENEMY.EEPLE: {
+		"name": "Eeple",
+		"health": 12,
+		"speed": 200,
+		"mana": 3,
+		"description": "Meeple with fragile wings. Moves quickly and evades Meeple fire attacks."
+	},
+	ENEMY.ICICLE: {
+		"name": "Icicle",
+		"health": 20,
+		"speed": 90,
+		"mana": 4,
+		"description": "Shards of frozen mana that chill the battlefield. Freezes nearby towers temporarily."
+	},
+	ENEMY.GOLIATH: {
+		"name": "Goliath",
+		"health": 50,
+		"speed": 60,
+		"mana": 10,
+		"description": "A massive meeple with incredible durability. Slow but very hard to bring down."
+	},
+	ENEMY.OLIVE: {
+		"name": "Overlord of Looming Interdimensional Void Entities",
+		"health": 350,
+		"speed": 80,
+		"mana": 150,
+		"description": "O.L.I.V.E: The final boss who can spawn any other troop type."
+	}
+}

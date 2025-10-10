@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=33 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -75,6 +75,12 @@ height = 412.629
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_264po"]
 radius = 123.24
 height = 412.629
+
+[sub_resource type="Curve2D" id="Curve2D_trtic"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2243, 401, 0, 0, 0, 0, 1848, 401, 0, 0, 0, 0, 1846, 750, 0, 0, 0, 0, 1437, 752, 0, 0, 0, 0, 1437, 204, 0, 0, 0, 0, 1061, 203, 0, 0, 0, 0, 1059, 505, 0, 0, 0, 0, 100, 512)
+}
+point_count = 8
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_lnu2h")
@@ -407,6 +413,10 @@ shape = SubResource("CapsuleShape2D_ssvqc")
 position = Vector2(656, 1122)
 rotation = -0.0471752
 shape = SubResource("CapsuleShape2D_264po")
+
+[node name="EnemyPath" type="Path2D" parent="."]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_trtic")
 
 [connection signal="disable_tower_hitboxes" from="." to="Towers" method="_on_game_disable_tower_hitboxes"]
 [connection signal="enable_tower_hitboxes" from="." to="Towers" method="_on_game_enable_tower_hitboxes"]

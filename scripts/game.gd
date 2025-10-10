@@ -8,11 +8,32 @@ var selected_tower = null
 var can_place_tower = true
 
 var TowerPreviewScene := preload("res://scenes/tower_preview.tscn")
+var EnemyScene := preload("res://scenes/enemy.tscn")
+
+var MinimeepleScene := preload("res://scenes/enemies/minimeeple.tscn")
+var EepleScene := preload("res://scenes/enemies/eeple.tscn")
+var IcicleScene := preload("res://scenes/enemies/icicle.tscn")
+var GoliathScene := preload("res://scenes/enemies/goliath.tscn")
+var OliveScene := preload("res://scenes/enemies/olive.tscn")
+
+var enemies := {
+	GLOBAL.ENEMY.MINIMEEPLE: MinimeepleScene,
+	GLOBAL.ENEMY.EEPLE: EepleScene,
+	GLOBAL.ENEMY.ICICLE: IcicleScene,
+	GLOBAL.ENEMY.GOLIATH: GoliathScene,
+	GLOBAL.ENEMY.OLIVE: OliveScene
+}
+
 var last_tower_preview_scene: Node2D
 
 
 func _ready() -> void:
 	%GameHUD.preview_tower.connect(_on_preview_tower)
+	for enemy in enemies:
+		var e = enemies[enemy].instantiate()
+		var path = %EnemyPath.curve.get_baked_points()
+		e.set_path(path)
+		add_child(e)
 
 
 func free_last_tower_preview_scene() -> void:

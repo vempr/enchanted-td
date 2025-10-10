@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://b46ilagg2qk4q"]
+
+[ext_resource type="PackedScene" uid="uid://kdgfe10gt3oq" path="res://scenes/enemy.tscn" id="1_ex7i5"]
+[ext_resource type="Texture2D" uid="uid://bk545gqoj1hom" path="res://assets/enemies/olive.png" id="2_ex7i5"]
+[ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="3_wiuw6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
+radius = 58.0
+
+[node name="Olive" instance=ExtResource("1_ex7i5")]
+z_index = 5
+enemy = 4
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_ex7i5")
+
+[node name="Mana" parent="EnemyStats" index="2"]
+anchor_left = 0.547222
+
+[node name="TowerArt" parent="EnemyStats" index="4"]
+position = Vector2(252, 99)
+scale = Vector2(0.196, 0.189)
+texture = ExtResource("3_wiuw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" index="0"]
+shape = SubResource("CircleShape2D_gn1yj")

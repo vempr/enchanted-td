@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c35afvonkby0m"]
 
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="1_r7ymi"]
-[ext_resource type="Script" uid="uid://c0jg3d2p4d14v" path="res://scripts/tower_information.gd" id="1_xai2a"]
+[ext_resource type="Script" uid="uid://c0jg3d2p4d14v" path="res://scripts/hud/tower_information.gd" id="1_xai2a"]
 
 [node name="TowerInformation" type="Node2D"]
 script = ExtResource("1_xai2a")

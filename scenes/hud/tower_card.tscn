@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://frj7ekisosu2"]
 
-[ext_resource type="Script" uid="uid://n2cumrh3s82n" path="res://scripts/tower_card.gd" id="1_6eq4w"]
+[ext_resource type="Script" uid="uid://n2cumrh3s82n" path="res://scripts/hud/tower_card.gd" id="1_6eq4w"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="1_54lbk"]
 [ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="2_6eq4w"]
 
