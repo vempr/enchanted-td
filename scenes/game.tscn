@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=34 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="11_dinhu"]
 [ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="12_kvuet"]
 [ext_resource type="Script" uid="uid://buoly27gpdwp5" path="res://scripts/ingame_towers.gd" id="14_trtic"]
+[ext_resource type="Script" uid="uid://batfo44ysoqes" path="res://scripts/ingame_enemies.gd" id="15_ir15t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -78,7 +79,7 @@ height = 412.629
 
 [sub_resource type="Curve2D" id="Curve2D_trtic"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 2243, 401, 0, 0, 0, 0, 1848, 401, 0, 0, 0, 0, 1846, 750, 0, 0, 0, 0, 1437, 752, 0, 0, 0, 0, 1437, 204, 0, 0, 0, 0, 1061, 203, 0, 0, 0, 0, 1059, 505, 0, 0, 0, 0, 100, 512)
+"points": PackedVector2Array(0, 0, 0, 0, 2243, 401, 0, 0, 0, 0, 1848, 401, 0, 0, 0, 0, 1846, 750, 0, 0, 0, 0, 1437, 752, 0, 0, 0, 0, 1437, 204, 0, 0, 0, 0, 1070, 202, 0, 0, 0, 0, 1066, 505, 0, 0, 0, 0, 100, 512)
 }
 point_count = 8
 
@@ -350,6 +351,10 @@ texture = ExtResource("4_lbhrr")
 unique_name_in_owner = true
 script = ExtResource("14_trtic")
 
+[node name="Enemies" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("15_ir15t")
+
 [node name="NoTowerArea" type="Area2D" parent="."]
 
 [node name="CastleCS" type="CollisionShape2D" parent="NoTowerArea"]
@@ -427,3 +432,4 @@ curve = SubResource("Curve2D_trtic")
 [connection signal="mouse_exited" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_exited"]
 [connection signal="pressed" from="GameHUD/InformationPanel/HideButton" to="GameHUD" method="_on_hide_button_pressed"]
 [connection signal="update" from="Towers" to="GameHUD" method="_on_towers_update"]
+[connection signal="update" from="Enemies" to="GameHUD" method="_on_enemies_update"]

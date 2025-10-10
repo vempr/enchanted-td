@@ -14,9 +14,6 @@ enemy = 4
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_ex7i5")
 
-[node name="Mana" parent="EnemyStats" index="2"]
-anchor_left = 0.547222
-
 [node name="TowerArt" parent="EnemyStats" index="4"]
 position = Vector2(252, 99)
 scale = Vector2(0.196, 0.189)

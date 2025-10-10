@@ -25,6 +25,10 @@ func _ready() -> void:
 		towers_container.add_child(card)
 
 
+func _process(_delta: float) -> void:
+	update_mana_count()
+
+
 func _on_ready_tower(tower) -> void:
 	preview_tower.emit(tower)
 
@@ -72,4 +76,8 @@ func _on_game_tower_bought(_selected_tower) -> void:
 
 
 func _on_towers_update() -> void:
+	update_mana_count()
+
+
+func _on_enemies_update() -> void:
 	update_mana_count()

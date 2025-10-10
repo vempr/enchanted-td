@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0hceo2lo81ky"]
+
+[ext_resource type="PackedScene" uid="uid://jqukhypvfool" path="res://scenes/bullet.tscn" id="1_mtrnp"]
+[ext_resource type="Texture2D" uid="uid://bk3oq6cybk7is" path="res://assets/towers/heidi_bullet.png" id="2_h1fwr"]
+[ext_resource type="Script" uid="uid://csdk4m5b1l78m" path="res://scripts/bullets/heidi_bullet.gd" id="2_wjyya"]
+[ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="4_wi225"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h1fwr"]
+radius = 21.0238
+
+[node name="HeidiBullet" instance=ExtResource("1_mtrnp")]
+script = ExtResource("2_wjyya")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_h1fwr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("CircleShape2D_h1fwr")
+
+[node name="Label" type="Label" parent="." index="2"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -25.5
+offset_right = 55.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.341176, 1)
+theme_override_fonts/font = ExtResource("4_wi225")
+theme_override_font_sizes/font_size = 60
+text = "BOOM"

@@ -31,9 +31,7 @@ func _on_game_disable_tower_hitboxes() -> void:
 
 func _on_game_tower_bought(selected_tower) -> void:
 	var tower = towers[selected_tower].instantiate()
-	
 	tower.global_position = get_global_mouse_position()
-	tower.update_hud.connect(_on_update_hud)
 	
 	add_child(tower)
 

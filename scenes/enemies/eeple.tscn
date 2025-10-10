@@ -14,16 +14,10 @@ enemy = 1
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_xjqiy")
 
-[node name="Mana" parent="EnemyStats" index="2"]
-anchor_left = 0.547222
-
 [node name="TowerArt" parent="EnemyStats" index="4"]
 position = Vector2(259, 96)
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("3_yteg8")
-
-[node name="HitboxArea" parent="." index="2"]
-collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" index="0"]
 shape = SubResource("CircleShape2D_gn1yj")

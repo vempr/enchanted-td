@@ -21,6 +21,10 @@ var sell_price
 # each entry looks like: { "source": beacon_node, "buff": upgrade_dict }
 var active_buffs: Array = []
 
+var enemies_in_range: Array = []
+var current_target: Node = null
+
+
 func _ready() -> void:
 	%TowerArt.modulate.a = 0.5
 	
@@ -28,9 +32,9 @@ func _ready() -> void:
 		%TowerStats.position.y += 420
 	if position.x - 400 < 0:
 		%TowerStats.position.x += 300
-	elif position.x + 400 > 2160:
+	elif position.x + 500 > 2160:
 		%TowerStats.position.x -= 300
-		%DeleteButton.position.x -= 840
+		%DeleteButton.position.x -= 880
 	
 	upgrades = GLOBAL.TOWER_UPGRADES[tower]
 	TOWER_TYPE = upgrades[0].type
@@ -41,6 +45,7 @@ func _ready() -> void:
 	d = base_damage
 	
 	if TOWER_TYPE == "damage":
+		%RangeAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("range")
 		%Stats.text = "DPH: " + str(d) + ", FR: " + str(fr)
 	
 	sell_price = GLOBAL.TOWER_COSTS[tower] / 2.0
@@ -60,9 +65,19 @@ func _ready() -> void:
 		%UpgradeCost.text = str(upgrades[upgrade_level + 1].cost)
 
 
-func _process(_delta: float) -> void:
+func _process(_delta: float) -> void:	
 	if TOWER_TYPE == "damage":
-		%BuffAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("range")
+		%BuffAreaCS.shape.radius = 24
+		
+		if current_target and is_instance_valid(current_target):
+			var dir = (current_target.global_position - global_position).normalized()
+			if dir.length() > 0:
+				var desired_angle = dir.angle() + deg_to_rad(90)
+				%Sprite2D.rotation = lerp_angle(%Sprite2D.rotation, desired_angle, 0.15)
+		else:
+			%ShootTimer.stop()
+			current_target = null
+			
 	elif TOWER_TYPE == "buff":
 		%BufferAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("effect_radius")
 	
@@ -133,6 +148,8 @@ func _on_buy_button_pressed() -> void:
 	
 	if TOWER_TYPE == "buff":
 		buff_upgraded.emit(upgrades[upgrade_level])
+	elif TOWER_TYPE == "damage":
+		%RangeAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("range")
 	
 	if upgrade_level == 2:
 		%Upgrade.text = upgrades[upgrade_level].name
@@ -243,4 +260,54 @@ func _on_delete_button_pressed() -> void:
 	GLOBAL.PLAYER.mana += sell_price
 	update_hud.emit()
 	beacon_deleted.emit(self)
+	
 	queue_free()
+
+
+func _on_range_area_area_entered(area: Area2D) -> void:
+	if fr == null:
+		return
+
+	var enemy = area.get_parent()
+	if not enemy.is_in_group("enemies"):
+		return
+
+	if enemy not in enemies_in_range:
+		enemies_in_range.append(enemy)
+
+	if not current_target:
+		_set_new_target(enemy)
+
+
+func _on_range_area_area_exited(area: Area2D) -> void:
+	var enemy = area.get_parent()
+	if enemy in enemies_in_range:
+		enemies_in_range.erase(enemy)
+
+	if enemy == current_target:
+		if enemies_in_range.size() > 0:
+			_set_new_target(enemies_in_range[0])
+		else:
+			_set_new_target(null)
+
+
+func _set_new_target(enemy: Node) -> void:
+	current_target = enemy
+	
+	if not is_instance_valid(self):
+		return
+	if not %ShootTimer:
+		return
+	
+	if enemy and fr != null:
+		%ShootTimer.start(1.0 / fr)
+	else:
+		%ShootTimer.stop()
+
+
+func _on_shoot_timer_timeout() -> void:
+	shoot()
+
+
+func shoot() -> void:
+	pass

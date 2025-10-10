@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://d3r16mar72tkq"]
+[gd_scene load_steps=9 format=3 uid="uid://d3r16mar72tkq"]
 
 [ext_resource type="Script" uid="uid://b7coxip0khtk" path="res://scripts/tower.gd" id="1_85u2j"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ay4al"]
@@ -10,17 +10,22 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_85u2j"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xl0gn"]
+radius = 0.01
+
 [node name="Tower" type="Node2D"]
 script = ExtResource("1_85u2j")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-z_index = 1
+z_index = 3
+rotation = 1.5708
 scale = Vector2(2.5, 2.5)
 
 [node name="TowerStats" type="Panel" parent="."]
 unique_name_in_owner = true
-z_index = 5
+visible = false
+z_index = 10
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -38,9 +43,9 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = -0.0553191
-anchor_right = 0.5
+anchor_left = 0.187307
+anchor_top = -0.123404
+anchor_right = 0.812693
 anchor_bottom = -0.0553191
 offset_left = -111.0
 offset_top = -15.0
@@ -48,9 +53,11 @@ offset_right = 111.0
 offset_bottom = 56.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_ay4al")
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 30
 text = "Orpheus"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Stats" type="Label" parent="TowerStats"]
@@ -289,8 +296,9 @@ theme_override_styles/normal = ExtResource("3_qrbg1")
 text = "Retire (+)"
 
 [node name="HitboxArea" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 32768
+unique_name_in_owner = true
+collision_layer = 513
+collision_mask = 512
 
 [node name="UpgradeBars" type="HBoxContainer" parent="."]
 clip_contents = true
@@ -344,6 +352,17 @@ collision_mask = 2
 unique_name_in_owner = true
 shape = SubResource("CircleShape2D_85u2j")
 
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 16
+
+[node name="RangeAreaCS" type="CollisionShape2D" parent="RangeArea"]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_xl0gn")
+
+[node name="ShootTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+
 [connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]
 [connection signal="pressed" from="TowerStats/DeleteButton" to="." method="_on_delete_button_pressed"]
@@ -351,3 +370,6 @@ shape = SubResource("CircleShape2D_85u2j")
 [connection signal="mouse_entered" from="HitboxArea" to="." method="_on_hitbox_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitboxArea" to="." method="_on_hitbox_area_mouse_exited"]
 [connection signal="area_entered" from="BufferArea" to="." method="_on_buffer_area_area_entered"]
+[connection signal="area_entered" from="RangeArea" to="." method="_on_range_area_area_entered"]
+[connection signal="area_exited" from="RangeArea" to="." method="_on_range_area_area_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

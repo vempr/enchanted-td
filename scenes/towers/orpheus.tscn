@@ -9,16 +9,16 @@
 tower = 2
 
 [node name="Sprite2D" parent="." index="0"]
-unique_name_in_owner = false
 position = Vector2(-1, -1)
+rotation = 0.0
 texture = ExtResource("2_jc407")
 
-[node name="TowerArt" parent="TowerStats" index="8"]
+[node name="TowerArt" parent="TowerStats" index="9"]
 position = Vector2(323, 114)
 scale = Vector2(0.24, 0.24)
 texture = ExtResource("3_chvwr")
 
-[node name="HideButton" parent="TowerStats" index="10"]
+[node name="HideButton" parent="TowerStats" index="11"]
 layout_mode = 0
 anchors_preset = 0
 anchor_top = 0.0
@@ -48,7 +48,3 @@ mouse_filter = 2
 
 [node name="UpgradeBar3" parent="UpgradeBars" index="2"]
 mouse_filter = 2
-
-[connection signal="input_event" from="HitboxArea" to="." method="_on_hitbox_area_input_event"]
-[connection signal="mouse_entered" from="HitboxArea" to="." method="_on_hitbox_area_mouse_entered"]
-[connection signal="mouse_exited" from="HitboxArea" to="." method="_on_hitbox_area_mouse_exited"]

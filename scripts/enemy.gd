@@ -1,12 +1,18 @@
 extends Node2D
 
+signal enemy_died(enemy: GLOBAL.ENEMY)
+
 @export var enemy: GLOBAL.ENEMY
 var rotate_speed := 5.0
 var path_points := []
 var current_index := 0
+var health: float
 
 
 func _ready() -> void:
+	health = GLOBAL.ENEMIES[enemy].health
+	add_to_group("enemies")
+	
 	%TowerArt.modulate.a = 0.8
 	%Name.text = GLOBAL.ENEMIES[enemy].name
 	%Description.text = GLOBAL.ENEMIES[enemy].description
@@ -20,6 +26,11 @@ func set_path(points: Array) -> void:
 
 
 func _process(delta: float) -> void:
+	%HealthLabel.text = str(health)
+	if health <= 0:
+		enemy_died.emit(enemy)
+		queue_free()
+		
 	%EnemyStats.position = Vector2(-180, -261)
 
 	if global_position.y - 300 < 0:
@@ -30,8 +41,9 @@ func _process(delta: float) -> void:
 		%EnemyStats.position.x -= 180
 	
 	if current_index >= path_points.size():
-		print("reached end")
+		GLOBAL.PLAYER.health -= GLOBAL.ENEMIES[enemy].health
 		queue_free()
+		return
 
 	var target = path_points[current_index]
 	var direction = (target - global_position).normalized()

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://jqukhypvfool"]
+
+[ext_resource type="Script" uid="uid://p0omwwtj1lpq" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[node name="Bullet" type="Node2D"]
+z_index = 2
+script = ExtResource("1_mkf8s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 16
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
