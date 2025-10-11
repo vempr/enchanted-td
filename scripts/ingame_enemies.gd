@@ -21,6 +21,7 @@ func _ready() -> void:
 	for enemy in enemies:
 		var e = enemies[enemy].instantiate()
 		e.enemy_died.connect(_on_enemy_died)
+		e.enemy_is_in.connect(_on_enemy_is_in)
 		var path = %EnemyPath.curve.get_baked_points()
 		e.set_path(path)
 		add_child(e)
@@ -28,4 +29,7 @@ func _ready() -> void:
 
 func _on_enemy_died(enemy: GLOBAL.ENEMY) -> void:
 	GLOBAL.PLAYER.mana += GLOBAL.ENEMIES[enemy].mana
+	update.emit()
+
+func _on_enemy_is_in() -> void:
 	update.emit()

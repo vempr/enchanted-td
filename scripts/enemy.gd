@@ -1,6 +1,7 @@
 extends Node2D
 
 signal enemy_died(enemy: GLOBAL.ENEMY)
+signal enemy_is_in
 
 @export var enemy: GLOBAL.ENEMY
 var rotate_speed := 5.0
@@ -42,6 +43,7 @@ func _process(delta: float) -> void:
 	
 	if current_index >= path_points.size():
 		GLOBAL.PLAYER.health -= GLOBAL.ENEMIES[enemy].health
+		enemy_is_in.emit()
 		queue_free()
 		return
 

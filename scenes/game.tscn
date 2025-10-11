@@ -1,7 +1,8 @@
-[gd_scene load_steps=35 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=37 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://bv6j5bq5k8sca" path="res://assets/map_gate.png" id="2_rysoc"]
 [ext_resource type="Script" uid="uid://uln3abbf1vm" path="res://scripts/game_hud.gd" id="3_0tnpc"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="3_iywne"]
 [ext_resource type="Texture2D" uid="uid://cjnhlottewfnl" path="res://assets/art/orpheus.png" id="4_lbhrr"]
@@ -16,6 +17,7 @@
 [ext_resource type="StyleBox" uid="uid://b8nd3y1fyderp" path="res://styles/normal_button.tres" id="14_ca42v"]
 [ext_resource type="Script" uid="uid://buoly27gpdwp5" path="res://scripts/ingame_towers.gd" id="14_trtic"]
 [ext_resource type="Script" uid="uid://batfo44ysoqes" path="res://scripts/ingame_enemies.gd" id="15_ir15t"]
+[ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="16_ssvqc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -87,6 +89,11 @@ point_count = 8
 [node name="Game" type="Node2D"]
 script = ExtResource("1_lnu2h")
 
+[node name="GateBackground" type="Sprite2D" parent="."]
+z_index = 20
+position = Vector2(1090, 540)
+texture = ExtResource("2_rysoc")
+
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10
 position = Vector2(1082, 540)
@@ -111,6 +118,7 @@ text = "Wave 1/30"
 horizontal_alignment = 2
 
 [node name="HealthLabel" type="Label" parent="GameHUD"]
+unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -119,9 +127,10 @@ offset_top = 80.0
 offset_right = -20.0
 offset_bottom = 151.0
 grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.588235)
 theme_override_fonts/font = ExtResource("3_iywne")
 theme_override_font_sizes/font_size = 40
-text = "100 Health Remaining"
+text = "150 Health Remaining"
 horizontal_alignment = 2
 
 [node name="Bubble" type="Sprite2D" parent="GameHUD"]
@@ -139,8 +148,10 @@ theme_override_colors/font_color = Color(0.409535, 0.595531, 1, 1)
 theme_override_fonts/font = ExtResource("3_iywne")
 theme_override_font_sizes/font_size = 70
 text = "142"
+metadata/_edit_use_anchors_ = true
 
 [node name="HealthProgressBar" type="ProgressBar" parent="GameHUD"]
+unique_name_in_owner = true
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -155,7 +166,7 @@ theme_override_font_sizes/font_size = 25
 theme_override_styles/background = SubResource("StyleBoxFlat_feb5d")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fc0e3")
 max_value = 150.0
-value = 100.0
+value = 150.0
 show_percentage = false
 
 [node name="TowerHUD" type="Node2D" parent="GameHUD"]
@@ -317,6 +328,79 @@ theme_override_styles/normal_mirrored = ExtResource("14_ca42v")
 theme_override_styles/normal = ExtResource("14_ca42v")
 text = "1x >>"
 
+[node name="GameOverPanel" type="Panel" parent="GameHUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1080.0
+offset_top = -540.0
+offset_right = 1080.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="GameHUD/GameOverPanel"]
+position = Vector2(483, 535)
+scale = Vector2(0.765, 0.765)
+texture = ExtResource("9_kvpfn")
+
+[node name="Label" type="Label" parent="GameHUD/GameOverPanel"]
+layout_mode = 0
+offset_left = 881.0
+offset_top = 289.0
+offset_right = 1995.0
+offset_bottom = 481.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 80
+text = "We have lost the siege, commander. But the war is not over yet."
+autowrap_mode = 2
+
+[node name="TryAgainButton" type="Button" parent="GameHUD/GameOverPanel"]
+layout_mode = 0
+offset_left = 948.0
+offset_top = 518.0
+offset_right = 1383.0
+offset_bottom = 648.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/focus = ExtResource("16_ssvqc")
+theme_override_styles/disabled_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/disabled = ExtResource("16_ssvqc")
+theme_override_styles/hover_pressed_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/hover_pressed = ExtResource("16_ssvqc")
+theme_override_styles/hover_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/hover = ExtResource("16_ssvqc")
+theme_override_styles/pressed_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/pressed = ExtResource("16_ssvqc")
+theme_override_styles/normal_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/normal = ExtResource("16_ssvqc")
+text = "Try Again"
+
+[node name="MainMenuButton" type="Button" parent="GameHUD/GameOverPanel"]
+layout_mode = 0
+offset_left = 1413.0
+offset_top = 518.0
+offset_right = 1916.0
+offset_bottom = 648.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/focus = ExtResource("14_ca42v")
+theme_override_styles/disabled_mirrored = ExtResource("14_ca42v")
+theme_override_styles/disabled = ExtResource("14_ca42v")
+theme_override_styles/hover_pressed_mirrored = ExtResource("14_ca42v")
+theme_override_styles/hover_pressed = ExtResource("14_ca42v")
+theme_override_styles/hover_mirrored = ExtResource("14_ca42v")
+theme_override_styles/hover = ExtResource("14_ca42v")
+theme_override_styles/pressed_mirrored = ExtResource("14_ca42v")
+theme_override_styles/pressed = ExtResource("14_ca42v")
+theme_override_styles/normal_mirrored = ExtResource("14_ca42v")
+theme_override_styles/normal = ExtResource("14_ca42v")
+text = "Main Menu"
+
 [node name="Dialog" type="CanvasLayer" parent="."]
 visible = false
 
@@ -379,6 +463,7 @@ unique_name_in_owner = true
 script = ExtResource("15_ir15t")
 
 [node name="NoTowerArea" type="Area2D" parent="."]
+visible = false
 
 [node name="CastleCS" type="CollisionShape2D" parent="NoTowerArea"]
 position = Vector2(99.5, 568.5)
@@ -444,6 +529,7 @@ shape = SubResource("CapsuleShape2D_264po")
 
 [node name="EnemyPath" type="Path2D" parent="."]
 unique_name_in_owner = true
+visible = false
 curve = SubResource("Curve2D_trtic")
 
 [node name="EnemyPathFollow" type="PathFollow2D" parent="EnemyPath"]
@@ -460,5 +546,7 @@ rotation = 3.14159
 [connection signal="mouse_exited" from="GameHUD/TowersPanel/TowersContainer" to="." method="_on_towers_container_mouse_exited"]
 [connection signal="pressed" from="GameHUD/InformationPanel/HideButton" to="GameHUD" method="_on_hide_button_pressed"]
 [connection signal="pressed" from="GameHUD/SpeedButton" to="GameHUD" method="_on_speed_button_pressed"]
+[connection signal="pressed" from="GameHUD/GameOverPanel/TryAgainButton" to="GameHUD" method="_on_try_again_button_pressed"]
+[connection signal="pressed" from="GameHUD/GameOverPanel/MainMenuButton" to="GameHUD" method="_on_main_menu_button_pressed"]
 [connection signal="update" from="Towers" to="GameHUD" method="_on_towers_update"]
 [connection signal="update" from="Enemies" to="GameHUD" method="_on_enemies_update"]

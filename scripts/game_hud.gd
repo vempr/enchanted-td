@@ -6,6 +6,7 @@ signal preview_tower
 @onready var information_panel: Panel = %InformationPanel
 var TowerCardScene := preload("res://scenes/hud/tower_card.tscn")
 var TowerInformationScene := preload("res://scenes/hud/tower_information.tscn")
+var main_menu := preload("res://scenes/main_menu.tscn")
 var last_information_scene: Node2D
 var tower_cards = []
 
@@ -82,6 +83,20 @@ func _on_towers_update() -> void:
 
 
 func _on_enemies_update() -> void:
+	if GLOBAL.PLAYER.health <= 0.0:
+		Engine.time_scale = 1.0
+		%HealthLabel.text = "You died.."
+		%HealthProgressBar.value = 0.0
+		
+		%GameOverPanel.visible = true
+		%GameOverPanel.modulate.a = 0.0
+		var tween = create_tween()
+		tween.tween_property(%GameOverPanel, "modulate:a", 1.0, 2.0)
+		await tween.finished
+		return
+	
+	%HealthLabel.text = str(roundi(GLOBAL.PLAYER.health)) + "Health Remaining"
+	%HealthProgressBar.value = GLOBAL.PLAYER.health
 	update_mana_count()
 
 
@@ -94,3 +109,17 @@ func _on_speed_button_pressed() -> void:
 		%SpeedButton.text = "2x >>"
 	
 	sped_up = !sped_up
+
+
+func _on_try_again_button_pressed() -> void:
+	GLOBAL.reset_game()
+	await Fade.fade_out(0.5).finished
+	get_tree().reload_current_scene()
+	Fade.fade_in(0.5)
+
+
+func _on_main_menu_button_pressed() -> void:
+	GLOBAL.reset_game()
+	await Fade.fade_out().finished
+	get_tree().change_scene_to_packed(main_menu)
+	Fade.fade_in()

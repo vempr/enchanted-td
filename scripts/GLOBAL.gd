@@ -1,8 +1,11 @@
 extends Node
 
+const STARTING_MANA = 50
+const STARTING_HEALTH = 150
+
 var PLAYER := {
-	"mana": 1000.0,
-	"health": 150.0
+	"mana": STARTING_MANA,
+	"health": STARTING_HEALTH
 }
 
 const FIRE_RATE_NUMERATOR = 1.0
@@ -96,6 +99,11 @@ var selected_tower_stats: Node = null
 func tower_name(tower: TOWER) -> String:
 	return TOWER.keys()[tower].capitalize()
 
+
+func reset_game() -> void:
+	Engine.time_scale = 1.0
+	PLAYER.health = STARTING_HEALTH
+	PLAYER.mana = STARTING_MANA
 
 # Enemies
 
