@@ -1,12 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1tf2q1kxn420"]
+[gd_scene load_steps=7 format=3 uid="uid://d1tf2q1kxn420"]
 
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_1sihw"]
 [ext_resource type="Texture2D" uid="uid://cx7pffqcmnixq" path="res://assets/towers/hope_beacon.png" id="2_3r285"]
+[ext_resource type="Script" uid="uid://cl8d0ykqew71d" path="res://scripts/towers/beacon.gd" id="2_424tm"]
 [ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="3_1sihw"]
 [ext_resource type="PackedScene" uid="uid://ccyh4xin7gduu" path="res://scenes/collision_shapes/beacon_collision_shape.tscn" id="4_1sihw"]
 
+[sub_resource type="Curve2D" id="Curve2D_1sihw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, -50, 2.10296, -52.9246, -2.10296, 52.9246, 52, 0, 0, 0, 0, 0, 1, 49, 0.700988, 53.2751, -0.700988, -53.2751, -50, 1, 0, 0, 0, 0, 1, -50)
+}
+point_count = 5
+
 [node name="Beacon" instance=ExtResource("1_1sihw")]
-tower = 3
+script = ExtResource("2_424tm")
 
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_3r285")
@@ -46,3 +53,17 @@ mouse_filter = 2
 
 [node name="UpgradeBar3" parent="UpgradeBars" index="2"]
 mouse_filter = 2
+
+[node name="AuraTimer" type="Timer" parent="." index="8"]
+unique_name_in_owner = true
+autostart = true
+
+[node name="BeaconAuraPath" type="Path2D" parent="." index="9"]
+curve = SubResource("Curve2D_1sihw")
+
+[node name="BeaconAuraPathFollow" type="PathFollow2D" parent="BeaconAuraPath" index="0"]
+unique_name_in_owner = true
+position = Vector2(1, -50)
+rotation = 0.775497
+
+[connection signal="timeout" from="AuraTimer" to="." method="_on_aura_timer_timeout"]

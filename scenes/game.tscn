@@ -87,6 +87,7 @@ point_count = 8
 script = ExtResource("1_lnu2h")
 
 [node name="Background" type="Sprite2D" parent="."]
+z_index = -10
 position = Vector2(1082, 540)
 texture = ExtResource("2_lbhrr")
 

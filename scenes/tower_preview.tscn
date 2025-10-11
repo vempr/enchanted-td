@@ -66,6 +66,7 @@ visible = false
 
 [node name="WellSprite" type="Sprite2D" parent="Well"]
 position = Vector2(1, 0)
+rotation = 1.5708
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("6_mc365")
 

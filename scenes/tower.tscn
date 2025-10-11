@@ -18,7 +18,6 @@ script = ExtResource("1_85u2j")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-z_index = 3
 rotation = 1.5708
 scale = Vector2(2.5, 2.5)
 
@@ -362,6 +361,7 @@ shape = SubResource("CircleShape2D_xl0gn")
 
 [node name="ShootTimer" type="Timer" parent="."]
 unique_name_in_owner = true
+wait_time = 0.1
 
 [connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]

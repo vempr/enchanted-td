@@ -26,7 +26,7 @@ func set_path(points: Array) -> void:
 
 
 func _process(delta: float) -> void:
-	%HealthLabel.text = str(health)
+	%HealthLabel.text = str(snapped(health, 0.1))
 	if health <= 0:
 		enemy_died.emit(enemy)
 		queue_free()
@@ -75,3 +75,7 @@ func _on_hitbox_area_mouse_entered() -> void:
 
 func _on_hitbox_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+
+func _on_hitbox_area_body_entered(body: Node2D) -> void:
+	print("enemy.gd (_on_hitbox_area_body_entered): " + str(body))

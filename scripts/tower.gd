@@ -300,13 +300,30 @@ func _set_new_target(enemy: Node) -> void:
 		return
 	
 	if enemy and fr != null:
-		%ShootTimer.start(1.0 / fr)
+		if not %ShootTimer.is_stopped():
+			var time_since_last_shot = %ShootTimer.time_left
+			var time_between_shots = 1.0 / fr
+			
+			if time_since_last_shot <= 0:
+				shoot()
+				%ShootTimer.start(time_between_shots)
+			else:
+				pass
+		else:
+			%ShootTimer.start(1.0 / fr)
 	else:
 		%ShootTimer.stop()
 
 
+
 func _on_shoot_timer_timeout() -> void:
-	shoot()
+	if current_target and is_instance_valid(current_target):
+		shoot()
+	else:
+		if enemies_in_range.size() > 0:
+			_set_new_target(enemies_in_range[0])
+		else:
+			current_target = null
 
 
 func shoot() -> void:

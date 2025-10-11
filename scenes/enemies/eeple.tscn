@@ -1,14 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://dg4difv1eg3vd"]
+[gd_scene load_steps=6 format=3 uid="uid://dg4difv1eg3vd"]
 
 [ext_resource type="PackedScene" uid="uid://kdgfe10gt3oq" path="res://scenes/enemy.tscn" id="1_xjqiy"]
 [ext_resource type="Texture2D" uid="uid://bvefy2ueljk4h" path="res://assets/enemies/eeple.png" id="2_xjqiy"]
 [ext_resource type="Texture2D" uid="uid://rxq4l4etrhfa" path="res://assets/art/eeple.png" id="3_yteg8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
-radius = 30.1496
+radius = 21.095
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yteg8"]
+radius = 34.0
 
 [node name="Eeple" instance=ExtResource("1_xjqiy")]
-z_index = 2
+z_index = -4
 enemy = 1
 
 [node name="Sprite2D" parent="." index="0"]
@@ -21,3 +24,6 @@ texture = ExtResource("3_yteg8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" index="0"]
 shape = SubResource("CircleShape2D_gn1yj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea" index="0"]
+shape = SubResource("CircleShape2D_yteg8")

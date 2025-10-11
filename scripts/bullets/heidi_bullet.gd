@@ -10,4 +10,6 @@ func play_bullet_animation() -> void:
 	tween.set_parallel(true)
 	tween.tween_property(label, "modulate:a", 0.0, 0.5)
 	tween.tween_property(label, "position", label.position + Vector2(0, -10), 0.5)
-	tween.tween_callback(func(): queue_free())
+	
+	await tween.finished
+	queue_free()

@@ -5,20 +5,19 @@
 [ext_resource type="Script" uid="uid://csdk4m5b1l78m" path="res://scripts/bullets/heidi_bullet.gd" id="2_wjyya"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="4_wi225"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_h1fwr"]
-radius = 21.0238
+[sub_resource type="CircleShape2D" id="CircleShape2D_wi225"]
+radius = 25.02
 
 [node name="HeidiBullet" instance=ExtResource("1_mtrnp")]
 script = ExtResource("2_wjyya")
 
-[node name="Sprite2D" parent="." index="0"]
+[node name="BulletSprite" parent="." index="0"]
+scale = Vector2(2.325, 2.325)
 texture = ExtResource("2_h1fwr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
-shape = SubResource("CircleShape2D_h1fwr")
-
-[node name="Label" type="Label" parent="." index="2"]
+[node name="Label" type="Label" parent="." index="1"]
 visible = false
+z_index = 6
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -32,5 +31,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0.341176, 1)
 theme_override_fonts/font = ExtResource("4_wi225")
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 50
 text = "BOOM"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletArea" index="0"]
+shape = SubResource("CircleShape2D_wi225")
