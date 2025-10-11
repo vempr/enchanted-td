@@ -13,6 +13,7 @@ var last_tower_preview_scene: Node2D
 
 func _ready() -> void:
 	%GameHUD.preview_tower.connect(_on_preview_tower)
+	%Enemies.spawn_enemies()
 
 
 func free_last_tower_preview_scene() -> void:
@@ -65,3 +66,14 @@ func _on_tower_overlapping() -> void:
 
 func _on_tower_unoverlapping() -> void:
 	can_place_tower = true
+
+
+func _on_next_round_timer_timeout() -> void:
+	if GLOBAL.wave == GLOBAL.MAX_WAVE:
+		return
+	
+	GLOBAL.wave += 1
+	%Enemies.spawn_enemies()
+	%NextRoundTimer.start(GLOBAL.WAVE_MAX_TIME)
+	%ShowSkipTimer.start(20.0)
+	%SkipRoundButton.visible = false

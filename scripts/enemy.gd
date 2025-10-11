@@ -48,15 +48,13 @@ func _process(delta: float) -> void:
 		return
 
 	var target = path_points[current_index]
-	var direction = (target - global_position).normalized()
-	var distance = GLOBAL.ENEMIES[enemy].speed * delta
-
-	if global_position.distance_to(target) <= distance:
-		global_position = target
+	var max_distance = GLOBAL.ENEMIES[enemy].speed * delta
+	
+	global_position = global_position.move_toward(target, max_distance)
+	if global_position.distance_to(target) < 1.0:
 		current_index += 1
-	else:
-		global_position += direction * distance
-
+	
+	var direction = (target - global_position).normalized()
 	if direction.length() > 0:
 		var desired_angle = direction.angle() + deg_to_rad(90)
 		%Sprite2D.rotation = lerp_angle(%Sprite2D.rotation, desired_angle, rotate_speed * delta)
@@ -66,14 +64,14 @@ func _on_hide_button_pressed() -> void:
 	%EnemyStats.visible = false
 
 
-func _on_hitbox_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+func _on_range_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if Input.is_action_just_pressed("click"):
 		%EnemyStats.visible = !%EnemyStats.visible
 
 
-func _on_hitbox_area_mouse_entered() -> void:
+func _on_range_area_mouse_entered() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
-func _on_hitbox_area_mouse_exited() -> void:
+func _on_range_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)

@@ -14,6 +14,6 @@ var ENEMIES = {
 
 
 func _on_spawn_enemy_timer_timeout() -> void:
-	# boss is supposed to spawn enemies behind him
+	# boss is supposed to spawn enemies behind them
 	# dont have enough time to implement :(
 	pass # Replace with function body.

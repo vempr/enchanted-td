@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cbppdsgfchaey"]
+[gd_scene load_steps=8 format=3 uid="uid://cbppdsgfchaey"]
 
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_chvwr"]
 [ext_resource type="Script" uid="uid://bhc7bqh5c6h6u" path="res://scripts/towers/orpheus.gd" id="2_0c47u"]
 [ext_resource type="Texture2D" uid="uid://ckv4kjrksjmnb" path="res://assets/towers/orpheus.png" id="2_jc407"]
 [ext_resource type="Texture2D" uid="uid://cjnhlottewfnl" path="res://assets/art/orpheus.png" id="3_chvwr"]
 [ext_resource type="PackedScene" uid="uid://tts2ucvej5x0" path="res://scenes/collision_shapes/orpheus_collision_shape.tscn" id="4_chvwr"]
+[ext_resource type="Texture2D" uid="uid://chnd8wd82qqla" path="res://assets/towers/beacon.aura.png" id="6_00q6w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0c47u"]
 radius = 0.01
@@ -56,3 +57,11 @@ mouse_filter = 2
 
 [node name="RangeAreaCS" parent="RangeArea" index="0"]
 shape = SubResource("CircleShape2D_0c47u")
+
+[node name="BuffedSprite" type="Sprite2D" parent="." index="9"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+position = Vector2(27, -33)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("6_00q6w")

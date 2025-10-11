@@ -30,6 +30,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	update_mana_count()
+	%WaveLabel.text = "Wave " + str(GLOBAL.wave) + "/30"
+	
+	if Input.is_action_just_pressed("pause_game"):
+		%PausePanel.visible = !%PausePanel.visible
+		get_tree().paused = %PausePanel.visible
 
 
 func _on_ready_tower(tower) -> void:
@@ -95,7 +100,7 @@ func _on_enemies_update() -> void:
 		await tween.finished
 		return
 	
-	%HealthLabel.text = str(roundi(GLOBAL.PLAYER.health)) + "Health Remaining"
+	%HealthLabel.text = str(roundi(GLOBAL.PLAYER.health)) + " Health Remaining"
 	%HealthProgressBar.value = GLOBAL.PLAYER.health
 	update_mana_count()
 
@@ -123,3 +128,17 @@ func _on_main_menu_button_pressed() -> void:
 	await Fade.fade_out().finished
 	get_tree().change_scene_to_packed(main_menu)
 	Fade.fade_in()
+
+
+func _on_continue_button_pressed() -> void:
+	%PausePanel.visible = false
+	get_tree().paused = false
+
+
+func _on_show_skip_timer_timeout() -> void:
+	%SkipRoundButton.visible = true
+
+
+func _on_skip_round_button_pressed() -> void:
+	%NextRoundTimer.start(0.001)
+	%SkipRoundButton.visible = false

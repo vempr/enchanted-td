@@ -12,7 +12,6 @@ var aoe := 0.01
 func _ready() -> void:
 	%AOECollisionShape.shape.radius = aoe
 	%AOECollisionShape.shape = %AOECollisionShape.shape.duplicate()
-	print(%AOECollisionShape.shape.radius)
 	
 	if target and is_instance_valid(target):
 		travel_direction = (target.global_position - global_position).normalized()
@@ -42,7 +41,7 @@ func _on_aoe_area_area_entered(area: Area2D) -> void:
 		return
 	
 	var enemy = area.get_parent()
-	if enemy.name.to_upper() not in GLOBAL.ENEMY:
+	if not enemy or not "enemy" in enemy:
 		return
 	
 	enemy.health -= damage

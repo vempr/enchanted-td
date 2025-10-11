@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://bts0js6y1bgcf"]
+[gd_scene load_steps=8 format=3 uid="uid://bts0js6y1bgcf"]
 
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_nnv72"]
 [ext_resource type="Texture2D" uid="uid://ctsag2iekqrmv" path="res://assets/towers/meeple.png" id="2_gf6pm"]
 [ext_resource type="Script" uid="uid://duf75crvysnj1" path="res://scripts/towers/meeple.gd" id="2_xtfm4"]
 [ext_resource type="Texture2D" uid="uid://ccs0oyssarfsf" path="res://assets/art/meeple.png" id="3_tde2k"]
 [ext_resource type="PackedScene" uid="uid://d1q82pru6hwmf" path="res://scenes/collision_shapes/meeple_collision_shape.tscn" id="4_f3jhe"]
+[ext_resource type="Texture2D" uid="uid://chnd8wd82qqla" path="res://assets/towers/beacon.aura.png" id="6_mqskx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xtfm4"]
 radius = 0.01
@@ -54,3 +55,11 @@ mouse_filter = 2
 
 [node name="RangeAreaCS" parent="RangeArea" index="0"]
 shape = SubResource("CircleShape2D_xtfm4")
+
+[node name="BuffedSprite" type="Sprite2D" parent="." index="9"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+position = Vector2(17, -18)
+scale = Vector2(0.785, 0.785)
+texture = ExtResource("6_mqskx")

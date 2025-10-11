@@ -1,8 +1,12 @@
 extends Node
 
-const STARTING_MANA = 50
+const STARTING_MANA = 1000
 const STARTING_HEALTH = 150
+const MAX_WAVE = 30
+const WAVE_MAX_TIME := 40.0
 
+var wave = 1
+var enemies_in_wave = 0
 var PLAYER := {
 	"mana": STARTING_MANA,
 	"health": STARTING_HEALTH
@@ -114,35 +118,164 @@ const ENEMIES := {
 		"name": "Minimeeple",
 		"health": 6,
 		"speed": 80,
-		"mana": 2,
+		"mana": 10,
 		"description": "Tiny meeples. Weak individually, but dangerous in swarms."
 	},
 	ENEMY.EEPLE: {
 		"name": "Eeple",
 		"health": 20,
 		"speed": 100,
-		"mana": 3,
+		"mana": 20,
 		"description": "Meeple with fragile wings. Moves quickly and evades Meeple fire attacks."
 	},
 	ENEMY.ICICLE: {
 		"name": "Icicle",
 		"health": 50,
 		"speed": 60,
-		"mana": 4,
+		"mana": 40,
 		"description": "Shards of frozen mana that chill the battlefield. Freezes and slows nearby damage towers down."
 	},
 	ENEMY.GOLIATH: {
 		"name": "Goliath",
 		"health": 300,
 		"speed": 40,
-		"mana": 10,
+		"mana": 100,
 		"description": "A massive meeple with incredible durability. Slow but very hard to bring down."
 	},
 	ENEMY.OLIVE: {
 		"name": "Overlord of Looming Interdimensional Void Entities",
 		"health": 1000,
 		"speed": 30,
-		"mana": 150,
+		"mana": 1000,
 		"description": "O.L.I.V.E: The final boss who can spawn any other troop type."
 	}
+}
+
+
+const WAVE_ENEMIES := {
+	1: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 3 }
+	],
+	2: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 5 }
+	],
+	3: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 6 },
+		{ "type": ENEMY.EEPLE, "count": 1 }
+	],
+	4: [
+		{ "type": ENEMY.EEPLE, "count": 4 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 6 }
+	],
+	5: [
+		{ "type": ENEMY.ICICLE, "count": 2 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 8 }
+	],
+	6: [
+		{ "type": ENEMY.ICICLE, "count": 3 },
+		{ "type": ENEMY.EEPLE, "count": 5 }
+	],
+	7: [
+		{ "type": ENEMY.ICICLE, "count": 4 },
+		{ "type": ENEMY.EEPLE, "count": 6 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 4 }
+	],
+	8: [
+		{ "type": ENEMY.GOLIATH, "count": 1 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 10 }
+	],
+	9: [
+		{ "type": ENEMY.GOLIATH, "count": 1 },
+		{ "type": ENEMY.ICICLE, "count": 3 },
+		{ "type": ENEMY.EEPLE, "count": 8 }
+	],
+	10: [
+		{ "type": ENEMY.GOLIATH, "count": 2 },
+		{ "type": ENEMY.ICICLE, "count": 3 },
+		{ "type": ENEMY.EEPLE, "count": 5 }
+	],
+	11: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 12 },
+		{ "type": ENEMY.EEPLE, "count": 8 }
+	],
+	12: [
+		{ "type": ENEMY.ICICLE, "count": 5 },
+		{ "type": ENEMY.EEPLE, "count": 5 }
+	],
+	13: [
+		{ "type": ENEMY.GOLIATH, "count": 1 },
+		{ "type": ENEMY.ICICLE, "count": 4 },
+		{ "type": ENEMY.EEPLE, "count": 4 }
+	],
+	14: [
+		{ "type": ENEMY.GOLIATH, "count": 2 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 10 }
+	],
+	15: [
+		{ "type": ENEMY.ICICLE, "count": 5 },
+		{ "type": ENEMY.EEPLE, "count": 10 }
+	],
+	16: [
+		{ "type": ENEMY.GOLIATH, "count": 2 },
+		{ "type": ENEMY.EEPLE, "count": 8 },
+		{ "type": ENEMY.ICICLE, "count": 4 }
+	],
+	17: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 16 },
+		{ "type": ENEMY.ICICLE, "count": 4 }
+	],
+	18: [
+		{ "type": ENEMY.GOLIATH, "count": 3 },
+		{ "type": ENEMY.EEPLE, "count": 6 }
+	],
+	19: [
+		{ "type": ENEMY.GOLIATH, "count": 2 },
+		{ "type": ENEMY.ICICLE, "count": 5 },
+		{ "type": ENEMY.EEPLE, "count": 8 }
+	],
+	20: [
+		{ "type": ENEMY.GOLIATH, "count": 3 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 8 }
+	],
+	21: [
+		{ "type": ENEMY.ICICLE, "count": 6 },
+		{ "type": ENEMY.GOLIATH, "count": 2 }
+	],
+	22: [
+		{ "type": ENEMY.EEPLE, "count": 12 },
+		{ "type": ENEMY.ICICLE, "count": 4 }
+	],
+	23: [
+		{ "type": ENEMY.GOLIATH, "count": 3 },
+		{ "type": ENEMY.MINIMEEPLE, "count": 12 }
+	],
+	24: [
+		{ "type": ENEMY.ICICLE, "count": 6 },
+		{ "type": ENEMY.EEPLE, "count": 8 }
+	],
+	25: [
+		{ "type": ENEMY.GOLIATH, "count": 4 },
+		{ "type": ENEMY.ICICLE, "count": 4 }
+	],
+	26: [
+		{ "type": ENEMY.GOLIATH, "count": 3 },
+		{ "type": ENEMY.EEPLE, "count": 10 }
+	],
+	27: [
+		{ "type": ENEMY.ICICLE, "count": 8 },
+		{ "type": ENEMY.GOLIATH, "count": 2 }
+	],
+	28: [
+		{ "type": ENEMY.EEPLE, "count": 12 },
+		{ "type": ENEMY.ICICLE, "count": 4 },
+		{ "type": ENEMY.GOLIATH, "count": 3 }
+	],
+	29: [
+		{ "type": ENEMY.MINIMEEPLE, "count": 15 },
+		{ "type": ENEMY.ICICLE, "count": 6 },
+		{ "type": ENEMY.GOLIATH, "count": 3 }
+	],
+	30: [
+		{ "type": ENEMY.OLIVE, "count": 1 }
+	]
 }

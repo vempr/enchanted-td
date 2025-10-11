@@ -49,14 +49,15 @@ func _ready() -> void:
 	upgrades = GLOBAL.TOWER_UPGRADES[tower]
 	TOWER_TYPE = upgrades[0].type
 	
-	base_firing_rate = upgrades[0].get("firing_rate")
-	base_damage = upgrades[0].get("damage")
+	base_firing_rate = upgrades[0].get("firing_rate", 0.0)
+	base_damage = upgrades[0].get("damage", 0.0)
 	fr = base_firing_rate
 	d = base_damage
 	
 	if TOWER_TYPE == "damage":
 		%RangeAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("range")
 		%Stats.text = "DPH: " + str(d) + ", FR: " + str(fr)
+		%BuffedSprite.modulate.a = 0.7
 	
 	sell_price = GLOBAL.TOWER_COSTS[tower] / 2.0
 	%DeleteButton.text = "Retire (+" + str(sell_price) + ")"
@@ -75,7 +76,7 @@ func _ready() -> void:
 		%UpgradeCost.text = str(upgrades[upgrade_level + 1].cost)
 
 
-func _process(_delta: float) -> void:	
+func _process(_delta: float) -> void:
 	if TOWER_TYPE == "damage":
 		%BuffAreaCS.shape.radius = 24
 		
@@ -158,7 +159,7 @@ func _on_buy_button_pressed() -> void:
 	recalculate_stats()
 	
 	if TOWER_TYPE == "buff":
-		buff_upgraded.emit(upgrades[upgrade_level])
+		buff_upgraded.emit(upgrades[upgrade_level], self)
 	elif TOWER_TYPE == "damage":
 		%RangeAreaCS.shape.radius = GLOBAL.RANGE_MULTIPLIER * upgrades[upgrade_level].get("range")
 	
@@ -213,15 +214,15 @@ func _on_hide_button_pressed() -> void:
 
 func _on_buffer_area_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
-	if parent.TOWER_TYPE == "buff" and TOWER_TYPE == "damage":
-		var buff = parent.upgrades[parent.upgrade_level]
-		active_buffs.append({"source": parent, "buff": buff})
-		recalculate_stats()
-		
-		if not parent.is_connected("buff_upgraded", Callable(self, "_on_buff_upgraded")):
-			parent.connect("buff_upgraded", Callable(self, "_on_buff_upgraded").bind(parent))
-		if not parent.is_connected("beacon_deleted", Callable(self, "_on_beacon_deleted")):
-			parent.connect("beacon_deleted", Callable(self, "_on_beacon_deleted"))
+	if parent.TOWER_TYPE != "damage":
+		return
+
+	if not is_connected("buff_upgraded", Callable(parent, "_on_buff_upgraded")):
+		connect("buff_upgraded", Callable(parent, "_on_buff_upgraded"))
+	if not is_connected("beacon_deleted", Callable(parent, "_on_beacon_deleted")):
+		connect("beacon_deleted", Callable(parent, "_on_beacon_deleted"))
+
+	parent._on_buff_upgraded(upgrades[upgrade_level], self)
 
 
 func _on_buff_upgraded(new_buff: Dictionary, beacon: Node) -> void:
@@ -265,12 +266,18 @@ func recalculate_stats() -> void:
 	
 	if TOWER_TYPE == "damage":
 		%Stats.text = "DPH: " + str(d) + ", FR: " + str(fr)
+		if active_buffs.size() > 1:
+			%BuffedSprite.visible = true
+		else:
+			%BuffedSprite.visible = false
 
 
 func _on_delete_button_pressed() -> void:
 	GLOBAL.PLAYER.mana += sell_price
 	update_hud.emit()
-	beacon_deleted.emit(self)
+	
+	if TOWER_TYPE == "buff":
+		beacon_deleted.emit(self)
 	
 	queue_free()
 

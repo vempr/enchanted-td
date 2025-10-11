@@ -11,6 +11,22 @@
 [ext_resource type="Texture2D" uid="uid://cjnhlottewfnl" path="res://assets/art/orpheus.png" id="9_rcqid"]
 [ext_resource type="Texture2D" uid="uid://c4tmrcw8mtji7" path="res://assets/art/minimeeple.png" id="10_1ajci"]
 
+[sub_resource type="Animation" id="Animation_rtw2f"]
+length = 20.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1285, 630), Vector2(950, 630)]
+}
+
 [sub_resource type="Animation" id="Animation_8ln24"]
 resource_name = "new_animation"
 length = 20.0
@@ -26,21 +42,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1285, 630), Vector2(892, 630)]
-}
-
-[sub_resource type="Animation" id="Animation_rtw2f"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1285, 630)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rtw2f"]
@@ -90,7 +91,7 @@ theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 100
 text = "enchanted-td."
 
-[node name="Title2" type="Label" parent="CanvasLayer"]
+[node name="Description" type="Label" parent="CanvasLayer"]
 offset_left = 355.0
 offset_top = 246.0
 offset_right = 1428.0
@@ -98,6 +99,20 @@ offset_bottom = 447.0
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 40
 text = "Together with your fellow towers, you stand against the rising darkness. Face the void invaders and fight the siege for your castle."
+autowrap_mode = 2
+
+[node name="Controls" type="Label" parent="CanvasLayer"]
+offset_left = 1307.0
+offset_top = 414.0
+offset_right = 2109.0
+offset_bottom = 674.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 30
+text = "Controls:
+- Left click to select tower and view tower/enemy stats
+- [E] to place selected tower, [X] to deselect tower to place
+- Hover and right click on tower card (bottom right) to view stats
+"
 autowrap_mode = 2
 
 [node name="Boss" type="Sprite2D" parent="."]
@@ -115,7 +130,7 @@ texture = ExtResource("5_8ln24")
 libraries = {
 &"": SubResource("AnimationLibrary_rtw2f")
 }
-autoplay = "new_animation"
+autoplay = "RESET"
 
 [node name="Icicle" type="Sprite2D" parent="."]
 position = Vector2(1817, 970)
