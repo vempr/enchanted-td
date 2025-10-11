@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://rxq4l4etrhfa" path="res://assets/art/eeple.png" id="3_yteg8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
-radius = 21.095
+radius = 8.24621
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yteg8"]
 radius = 34.0

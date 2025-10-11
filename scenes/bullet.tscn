@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://jqukhypvfool"]
+[gd_scene load_steps=3 format=3 uid="uid://jqukhypvfool"]
 
 [ext_resource type="Script" uid="uid://p0omwwtj1lpq" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mkf8s"]
 
 [node name="Bullet" type="Node2D"]
 z_index = -1
@@ -9,9 +11,13 @@ script = ExtResource("1_mkf8s")
 [node name="BulletSprite" type="Sprite2D" parent="."]
 unique_name_in_owner = true
 
-[node name="BulletArea" type="Area2D" parent="."]
+[node name="AOEArea" type="Area2D" parent="."]
 unique_name_in_owner = true
 collision_layer = 16
 collision_mask = 16
 
-[connection signal="area_entered" from="BulletArea" to="." method="_on_bullet_area_area_entered"]
+[node name="AOECollisionShape" type="CollisionShape2D" parent="AOEArea"]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_mkf8s")
+
+[connection signal="area_entered" from="AOEArea" to="." method="_on_aoe_area_area_entered"]

@@ -6,9 +6,14 @@ var bullet_hit := false
 var max_distance := 2000.0
 var distance_traveled := 0.0
 var travel_direction := Vector2.ZERO
+var aoe := 0.01
 
 
 func _ready() -> void:
+	%AOECollisionShape.shape.radius = aoe
+	%AOECollisionShape.shape = %AOECollisionShape.shape.duplicate()
+	print(%AOECollisionShape.shape.radius)
+	
 	if target and is_instance_valid(target):
 		travel_direction = (target.global_position - global_position).normalized()
 	else:
@@ -32,7 +37,7 @@ func play_bullet_animation() -> void:
 	pass
 
 
-func _on_bullet_area_area_entered(area: Area2D) -> void:
+func _on_aoe_area_area_entered(area: Area2D) -> void:
 	if area.name == "RangeArea":
 		return
 	
@@ -44,7 +49,7 @@ func _on_bullet_area_area_entered(area: Area2D) -> void:
 	bullet_hit = true
 	
 	%BulletSprite.visible = false
-	%BulletArea.set_deferred("monitoring", false)
-	%BulletArea.set_deferred("monitorable", false)
+	%AOEArea.set_deferred("monitoring", false)
+	%AOEArea.set_deferred("monitorable", false)
 	# play animations
 	play_bullet_animation()

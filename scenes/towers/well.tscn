@@ -1,10 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://ku1wq28vv7xb"]
+[gd_scene load_steps=8 format=3 uid="uid://ku1wq28vv7xb"]
 
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_oa0qo"]
 [ext_resource type="Script" uid="uid://cxskhds8elb1k" path="res://scripts/towers/well.gd" id="2_qtxah"]
 [ext_resource type="Texture2D" uid="uid://cqs2ufj4u8c5y" path="res://assets/towers/mana_well.png" id="2_ue7tu"]
 [ext_resource type="Texture2D" uid="uid://cna4o8d6iuo3" path="res://assets/art/mana_well.png" id="3_oa0qo"]
 [ext_resource type="PackedScene" uid="uid://bvytbo5ojifj1" path="res://scenes/collision_shapes/well_collision_shape.tscn" id="4_wksur"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ue7tu"]
+radius = 0.01
 
 [sub_resource type="Curve2D" id="Curve2D_ue7tu"]
 _data = {
@@ -59,6 +62,9 @@ mouse_filter = 2
 [node name="WellTimer" type="Timer" parent="." index="4"]
 wait_time = 0.1
 autostart = true
+
+[node name="RangeAreaCS" parent="RangeArea" index="0"]
+shape = SubResource("CircleShape2D_ue7tu")
 
 [node name="WellAuraPath" type="Path2D" parent="." index="9"]
 position = Vector2(0, 38)

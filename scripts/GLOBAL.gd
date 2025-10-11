@@ -5,6 +5,9 @@ var PLAYER := {
 	"health": 150.0
 }
 
+const FIRE_RATE_NUMERATOR = 1.0
+const FIRE_RATE_NUMERATOR_FROZEN = 1.5
+
 const RANGE_MULTIPLIER = 30
 
 enum TOWER { MEEPLE, HEIDI, ORPHEUS, BEACON, WELL }
@@ -108,28 +111,28 @@ const ENEMIES := {
 	},
 	ENEMY.EEPLE: {
 		"name": "Eeple",
-		"health": 12,
+		"health": 20,
 		"speed": 100,
 		"mana": 3,
 		"description": "Meeple with fragile wings. Moves quickly and evades Meeple fire attacks."
 	},
 	ENEMY.ICICLE: {
 		"name": "Icicle",
-		"health": 20,
+		"health": 50,
 		"speed": 60,
 		"mana": 4,
-		"description": "Shards of frozen mana that chill the battlefield. Freezes nearby towers temporarily."
+		"description": "Shards of frozen mana that chill the battlefield. Freezes and slows nearby damage towers down."
 	},
 	ENEMY.GOLIATH: {
 		"name": "Goliath",
-		"health": 50,
+		"health": 300,
 		"speed": 40,
 		"mana": 10,
 		"description": "A massive meeple with incredible durability. Slow but very hard to bring down."
 	},
 	ENEMY.OLIVE: {
 		"name": "Overlord of Looming Interdimensional Void Entities",
-		"health": 350,
+		"health": 1000,
 		"speed": 30,
 		"mana": 150,
 		"description": "O.L.I.V.E: The final boss who can spawn any other troop type."

@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://kdgfe10gt3oq"]
+[gd_scene load_steps=7 format=3 uid="uid://kdgfe10gt3oq"]
 
 [ext_resource type="Script" uid="uid://xigakkd4v0g5" path="res://scripts/enemy.gd" id="1_xwavj"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_xwavj"]
 [ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_md484"]
+[ext_resource type="Texture2D" uid="uid://bswtqfryq3clw" path="res://assets/enemies/olive_lightning.png" id="5_c4w8v"]
 [ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="5_ipns3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uy6h"]
@@ -181,9 +182,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 128
+
+[node name="LightningSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+position = Vector2(26, -190)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("5_c4w8v")
 
 [connection signal="pressed" from="EnemyStats/HideButton" to="." method="_on_hide_button_pressed"]
-[connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]
 [connection signal="input_event" from="HitboxArea" to="." method="_on_hitbox_area_input_event"]
 [connection signal="mouse_entered" from="HitboxArea" to="." method="_on_hitbox_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitboxArea" to="." method="_on_hitbox_area_mouse_exited"]

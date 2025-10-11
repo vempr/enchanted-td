@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c4tmrcw8mtji7" path="res://assets/art/minimeeple.png" id="3_dse02"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
-radius = 17.0294
+radius = 10.0499
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dse02"]
 radius = 29.0172

@@ -42,7 +42,6 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oars5"]
-radius = 29.0172
 
 [node name="OrpheusBullet" instance=ExtResource("1_5tlob")]
 script = ExtResource("2_oars5")
@@ -54,10 +53,10 @@ texture = ExtResource("2_5tlob")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1"]
 visible = false
 z_index = 6
-scale = Vector2(3, 3)
+scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_f5xmi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletArea" index="0"]
+[node name="AOECollisionShape" parent="AOEArea" index="0"]
 shape = SubResource("CircleShape2D_oars5")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

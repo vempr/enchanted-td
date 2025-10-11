@@ -1,16 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://b46ilagg2qk4q"]
+[gd_scene load_steps=7 format=3 uid="uid://b46ilagg2qk4q"]
 
 [ext_resource type="PackedScene" uid="uid://kdgfe10gt3oq" path="res://scenes/enemy.tscn" id="1_ex7i5"]
 [ext_resource type="Texture2D" uid="uid://bk545gqoj1hom" path="res://assets/enemies/olive.png" id="2_ex7i5"]
+[ext_resource type="Script" uid="uid://cpyubyrvdqi5a" path="res://scripts/enemies/olive.gd" id="2_wiuw6"]
 [ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="3_wiuw6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
-radius = 46.0109
+radius = 19.0263
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ex7i5"]
 radius = 65.0077
 
 [node name="Olive" instance=ExtResource("1_ex7i5")]
+script = ExtResource("2_wiuw6")
 enemy = 4
 
 [node name="Sprite2D" parent="." index="0"]
@@ -26,3 +28,11 @@ shape = SubResource("CircleShape2D_gn1yj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea" index="0"]
 shape = SubResource("CircleShape2D_ex7i5")
+
+[node name="SpawnEnemyTimer" type="Timer" parent="." index="6"]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="SpawnEnemyTimer" to="." method="_on_spawn_enemy_timer_timeout"]

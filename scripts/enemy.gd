@@ -75,7 +75,3 @@ func _on_hitbox_area_mouse_entered() -> void:
 
 func _on_hitbox_area_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-
-
-func _on_hitbox_area_body_entered(body: Node2D) -> void:
-	print("enemy.gd (_on_hitbox_area_body_entered): " + str(body))

@@ -3,6 +3,8 @@ extends Node2D
 signal update_hud
 signal buff_upgraded
 signal beacon_deleted(beacon: Node)
+signal frozen_area_entered
+signal frozen_area_exited
 
 @export var tower: GLOBAL.TOWER
 @export var show_hitbox := false
@@ -24,8 +26,16 @@ var active_buffs: Array = []
 var enemies_in_range: Array = []
 var current_target: Node = null
 
+var is_frozen := false
+
 
 func _ready() -> void:
+	%FrozenSprite.modulate.a = 0.5
+	
+	# avoid (non-)upgraded towers of same tower to same range
+	%RangeAreaCS.shape = %RangeAreaCS.shape.duplicate()
+	%BufferAreaCS.shape = %BufferAreaCS.shape.duplicate()
+	
 	%TowerArt.modulate.a = 0.5
 	
 	if position.y - 400 < 0:
@@ -70,10 +80,11 @@ func _process(_delta: float) -> void:
 		%BuffAreaCS.shape.radius = 24
 		
 		if current_target and is_instance_valid(current_target):
-			var dir = (current_target.global_position - global_position).normalized()
-			if dir.length() > 0:
-				var desired_angle = dir.angle() + deg_to_rad(90)
-				%Sprite2D.rotation = lerp_angle(%Sprite2D.rotation, desired_angle, 0.15)
+			if !(tower == GLOBAL.TOWER.MEEPLE && current_target.enemy == GLOBAL.ENEMY.EEPLE):
+				var dir = (current_target.global_position - global_position).normalized()
+				if dir.length() > 0:
+					var desired_angle = dir.angle() + deg_to_rad(90)
+					%Sprite2D.rotation = lerp_angle(%Sprite2D.rotation, desired_angle, 0.15)
 		else:
 			%ShootTimer.stop()
 			current_target = null
@@ -272,6 +283,9 @@ func _on_range_area_area_entered(area: Area2D) -> void:
 	if not enemy.is_in_group("enemies"):
 		return
 
+	if tower == GLOBAL.TOWER.MEEPLE && enemy.enemy == GLOBAL.ENEMY.EEPLE:
+		return
+
 	if enemy not in enemies_in_range:
 		enemies_in_range.append(enemy)
 
@@ -302,7 +316,12 @@ func _set_new_target(enemy: Node) -> void:
 	if enemy and fr != null:
 		if not %ShootTimer.is_stopped():
 			var time_since_last_shot = %ShootTimer.time_left
-			var time_between_shots = 1.0 / fr
+			var time_between_shots
+			
+			if is_frozen:
+				time_between_shots = GLOBAL.FIRE_RATE_NUMERATOR_FROZEN / fr
+			else:
+				time_between_shots = GLOBAL.FIRE_RATE_NUMERATOR / fr
 			
 			if time_since_last_shot <= 0:
 				shoot()
@@ -310,7 +329,10 @@ func _set_new_target(enemy: Node) -> void:
 			else:
 				pass
 		else:
-			%ShootTimer.start(1.0 / fr)
+			if is_frozen:
+				%ShootTimer.start(GLOBAL.FIRE_RATE_NUMERATOR_FROZEN / fr)
+			else:
+				%ShootTimer.start(GLOBAL.FIRE_RATE_NUMERATOR / fr)
 	else:
 		%ShootTimer.stop()
 
@@ -327,4 +349,17 @@ func _on_shoot_timer_timeout() -> void:
 
 
 func shoot() -> void:
-	pass
+	if is_frozen:
+		%ShootTimer.start(GLOBAL.FIRE_RATE_NUMERATOR_FROZEN / fr)
+	else:
+		%ShootTimer.start(GLOBAL.FIRE_RATE_NUMERATOR / fr)
+
+
+func _on_frozen_area_entered() -> void:
+	%FrozenSprite.visible = true
+	is_frozen = true
+
+
+func _on_frozen_area_exited() -> void:
+	%FrozenSprite.visible = false
+	is_frozen = false

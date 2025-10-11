@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="3_5nb2d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
-radius = 31.0
+radius = 13.1529
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jog6"]
 radius = 48.0

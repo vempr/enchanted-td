@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://d3r16mar72tkq"]
+[gd_scene load_steps=13 format=3 uid="uid://d3r16mar72tkq"]
 
 [ext_resource type="Script" uid="uid://b7coxip0khtk" path="res://scripts/tower.gd" id="1_85u2j"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ay4al"]
 [ext_resource type="Texture2D" uid="uid://behugnw04mj1s" path="res://assets/bubble.png" id="3_ktxwe"]
 [ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="3_qrbg1"]
 [ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_jfguu"]
+[ext_resource type="Texture2D" uid="uid://c48bhu5mwrvun" path="res://assets/towers/frozen.png" id="6_85u2j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jfguu"]
 
@@ -12,6 +13,45 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xl0gn"]
 radius = 0.01
+
+[sub_resource type="Animation" id="Animation_mqskx"]
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_xtfm4"]
+resource_name = "new_animation"
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mqskx"]
+_data = {
+&"RESET": SubResource("Animation_mqskx"),
+&"new_animation": SubResource("Animation_xtfm4")
+}
 
 [node name="Tower" type="Node2D"]
 script = ExtResource("1_85u2j")
@@ -296,7 +336,7 @@ text = "Retire (+)"
 
 [node name="HitboxArea" type="Area2D" parent="."]
 unique_name_in_owner = true
-collision_layer = 513
+collision_layer = 34305
 collision_mask = 512
 
 [node name="UpgradeBars" type="HBoxContainer" parent="."]
@@ -353,7 +393,7 @@ shape = SubResource("CircleShape2D_85u2j")
 
 [node name="RangeArea" type="Area2D" parent="."]
 collision_layer = 16
-collision_mask = 16
+collision_mask = 144
 
 [node name="RangeAreaCS" type="CollisionShape2D" parent="RangeArea"]
 unique_name_in_owner = true
@@ -363,6 +403,20 @@ shape = SubResource("CircleShape2D_xl0gn")
 unique_name_in_owner = true
 wait_time = 0.1
 
+[node name="FrozenSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_85u2j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FrozenSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_mqskx")
+}
+autoplay = "RESET"
+
+[connection signal="frozen_area_entered" from="." to="." method="_on_frozen_area_entered"]
+[connection signal="frozen_area_exited" from="." to="." method="_on_frozen_area_exited"]
 [connection signal="pressed" from="TowerStats/BuyButton" to="." method="_on_buy_button_pressed"]
 [connection signal="pressed" from="TowerStats/HideButton" to="." method="_on_hide_button_pressed"]
 [connection signal="pressed" from="TowerStats/DeleteButton" to="." method="_on_delete_button_pressed"]

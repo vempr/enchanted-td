@@ -41,8 +41,7 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_leby8"]
-height = 22.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_leby8"]
 
 [node name="MeepleBullet" instance=ExtResource("1_0u2ud")]
 script = ExtResource("2_leby8")
@@ -56,8 +55,7 @@ z_index = 6
 sprite_frames = SubResource("SpriteFrames_f5xmi")
 frame_progress = 0.0329994
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletArea" index="0"]
-shape = SubResource("CapsuleShape2D_leby8")
-debug_color = Color(0.97526, 0, 0.420725, 0.42)
+[node name="AOECollisionShape" parent="AOEArea" index="0"]
+shape = SubResource("CircleShape2D_leby8")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

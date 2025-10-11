@@ -9,6 +9,8 @@ var TowerInformationScene := preload("res://scenes/hud/tower_information.tscn")
 var last_information_scene: Node2D
 var tower_cards = []
 
+var sped_up := false
+
 
 func _ready() -> void:
 	%ManaLabel.text = str(GLOBAL.PLAYER.mana)
@@ -81,3 +83,14 @@ func _on_towers_update() -> void:
 
 func _on_enemies_update() -> void:
 	update_mana_count()
+
+
+func _on_speed_button_pressed() -> void:
+	if sped_up:
+		Engine.time_scale = 1.0
+		%SpeedButton.text = "1x >>"
+	else:
+		Engine.time_scale = 2.0
+		%SpeedButton.text = "2x >>"
+	
+	sped_up = !sped_up
