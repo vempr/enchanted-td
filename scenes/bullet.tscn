@@ -20,4 +20,12 @@ collision_mask = 16
 unique_name_in_owner = true
 shape = SubResource("CircleShape2D_mkf8s")
 
+[node name="ShootAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+autoplay = true
+
+[node name="HitAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
 [connection signal="area_entered" from="AOEArea" to="." method="_on_aoe_area_area_entered"]
+[connection signal="finished" from="HitAudio" to="." method="_on_hit_audio_finished"]

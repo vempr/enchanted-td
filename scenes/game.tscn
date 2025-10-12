@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=45 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -23,6 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://dp5r3q0l68d1t" path="res://assets/art/icicle.png" id="18_e1j6l"]
 [ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="19_pl11u"]
 [ext_resource type="Texture2D" uid="uid://c4tmrcw8mtji7" path="res://assets/art/minimeeple.png" id="20_bhx41"]
+[ext_resource type="AudioStream" uid="uid://byryw12mwgy2s" path="res://assets/sfx/asriel.mp3" id="22_qnb83"]
+[ext_resource type="AudioStream" uid="uid://c5f28dyyudiun" path="res://assets/sfx/sans.mp3" id="23_sww3w"]
+[ext_resource type="AudioStream" uid="uid://co64p1cakssou" path="res://assets/sfx/dead.mp3" id="24_e1j6l"]
+[ext_resource type="AudioStream" uid="uid://6bfhk3q0ch5s" path="res://assets/sfx/toriel.mp3" id="24_suyxu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
@@ -34,25 +38,25 @@ bg_color = Color(0, 0.701961, 0.227451, 0.392157)
 size = Vector2(219, 1157)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir15t"]
-size = Vector2(897, 99)
+size = Vector2(879, 61)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ca42v"]
-size = Vector2(88, 369.75)
+size = Vector2(58, 340)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rysoc"]
-size = Vector2(439, 96.9688)
+size = Vector2(420, 56.968)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvqc"]
-size = Vector2(100, 607.484)
+size = Vector2(60, 607.484)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
-size = Vector2(466.5, 99.7422)
+size = Vector2(466.5, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kice"]
-size = Vector2(101, 407)
+size = Vector2(55, 407)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5newe"]
-size = Vector2(348.625, 106.5)
+size = Vector2(338.002, 58)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_trtic"]
 radius = 98.4338
@@ -90,8 +94,10 @@ script = ExtResource("1_lnu2h")
 
 [node name="GateBackground" type="Sprite2D" parent="."]
 z_index = 20
-position = Vector2(1090, 540)
+position = Vector2(135, 540)
 texture = ExtResource("2_rysoc")
+region_enabled = true
+region_rect = Rect2(0, 0, 270.158, 1080)
 
 [node name="Background" type="Sprite2D" parent="."]
 z_index = -10
@@ -484,7 +490,7 @@ layout_mode = 0
 offset_left = 1413.0
 offset_top = 518.0
 offset_right = 1916.0
-offset_bottom = 648.0
+offset_bottom = 649.0
 theme_override_fonts/font = ExtResource("3_iywne")
 theme_override_font_sizes/font_size = 100
 theme_override_styles/focus = ExtResource("14_ca42v")
@@ -502,19 +508,29 @@ text = "Main Menu"
 
 [node name="Controls" type="Label" parent="GameHUD/PausePanel"]
 layout_mode = 0
-offset_left = 1069.0
+offset_left = 997.0
 offset_top = 694.0
-offset_right = 1871.0
+offset_right = 1980.0
 offset_bottom = 983.0
 theme_override_fonts/font = ExtResource("3_iywne")
 theme_override_font_sizes/font_size = 30
 text = "Controls:
-- Left click to select tower and view tower/enemy stats
+- Left click to select tower to place
+- Left click to view placed tower/enemy stats
 - [E] to place selected tower, [Q] to deselect tower to place
-- Hover and right click on tower card (bottom right) to view stats
-- [1-5] to quick select tower to place
+- Hover and right click on available tower card (bottom right) to view stats
+- [1-5] to quick select available tower to place
 - [X] to quick \"retire\" clicked on tower"
 autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameHUD/PausePanel"]
+z_index = -1
+layout_mode = 0
+offset_left = 968.0
+offset_top = 671.0
+offset_right = 1884.0
+offset_bottom = 964.0
+color = Color(0, 0, 0, 0.784314)
 
 [node name="GameWinPanel" type="Panel" parent="GameHUD"]
 unique_name_in_owner = true
@@ -626,6 +642,30 @@ text = "Main Menu"
 unique_name_in_owner = true
 script = ExtResource("17_1kice")
 
+[node name="HeidiTalking" type="AudioStreamPlayer" parent="Dialog"]
+unique_name_in_owner = true
+stream = ExtResource("22_qnb83")
+volume_db = -15.0
+
+[node name="OliveTalking" type="AudioStreamPlayer" parent="Dialog"]
+unique_name_in_owner = true
+stream = ExtResource("23_sww3w")
+volume_db = -15.0
+
+[node name="OrpheusTalking" type="AudioStreamPlayer" parent="Dialog"]
+unique_name_in_owner = true
+stream = ExtResource("24_suyxu")
+volume_db = -15.0
+
+[node name="Messages" type="Control" parent="Dialog"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1080.0
+offset_top = 1080.0
+offset_right = 1080.0
+offset_bottom = 1080.0
+
 [node name="Towers" type="Node2D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("14_trtic")
@@ -635,18 +675,17 @@ unique_name_in_owner = true
 script = ExtResource("15_ir15t")
 
 [node name="NoTowerArea" type="Area2D" parent="."]
-visible = false
 
 [node name="CastleCS" type="CollisionShape2D" parent="NoTowerArea"]
 position = Vector2(99.5, 568.5)
 shape = SubResource("RectangleShape2D_trtic")
 
 [node name="PathCS1" type="CollisionShape2D" parent="NoTowerArea"]
-position = Vector2(658.5, 511.5)
+position = Vector2(649.5, 511.5)
 shape = SubResource("RectangleShape2D_ir15t")
 
 [node name="PathCS2" type="CollisionShape2D" parent="NoTowerArea"]
-position = Vector2(1074, 357.125)
+position = Vector2(1074, 351)
 shape = SubResource("RectangleShape2D_ca42v")
 
 [node name="PathCS3" type="CollisionShape2D" parent="NoTowerArea"]
@@ -666,7 +705,7 @@ position = Vector2(1850.5, 575.5)
 shape = SubResource("RectangleShape2D_1kice")
 
 [node name="PathCS7" type="CollisionShape2D" parent="NoTowerArea"]
-position = Vector2(1989.69, 399)
+position = Vector2(1995, 399)
 shape = SubResource("RectangleShape2D_5newe")
 
 [node name="RiverCS1" type="CollisionShape2D" parent="NoTowerArea"]
@@ -724,6 +763,12 @@ autostart = true
 unique_name_in_owner = true
 one_shot = true
 autostart = true
+
+[node name="DeadAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("24_e1j6l")
+volume_db = -30.0
 
 [connection signal="disable_tower_hitboxes" from="." to="Towers" method="_on_game_disable_tower_hitboxes"]
 [connection signal="enable_tower_hitboxes" from="." to="Towers" method="_on_game_enable_tower_hitboxes"]

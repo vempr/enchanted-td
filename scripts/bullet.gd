@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var tower: GLOBAL.TOWER
 @export var damage: float
 @export var target: Node2D
 var bullet_hit := false
@@ -52,3 +53,8 @@ func _on_aoe_area_area_entered(area: Area2D) -> void:
 	%AOEArea.set_deferred("monitorable", false)
 	# play animations
 	play_bullet_animation()
+	%HitAudio.play()
+
+
+func _on_hit_audio_finished() -> void:
+	queue_free()

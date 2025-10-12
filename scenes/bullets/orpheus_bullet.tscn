@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://cu5xu03x8eki1"]
+[gd_scene load_steps=13 format=3 uid="uid://cu5xu03x8eki1"]
 
 [ext_resource type="PackedScene" uid="uid://jqukhypvfool" path="res://scenes/bullet.tscn" id="1_5tlob"]
 [ext_resource type="Texture2D" uid="uid://dg034nv7ljuv1" path="res://assets/towers/orpheus_bullet.png" id="2_5tlob"]
 [ext_resource type="Script" uid="uid://swyxfh2pylo8" path="res://scripts/bullets/explosive_bullet.gd" id="2_oars5"]
 [ext_resource type="Texture2D" uid="uid://dqoqlwk8q6t0v" path="res://assets/animations/orange_explosion.png" id="3_5tlob"]
+[ext_resource type="AudioStream" uid="uid://xlmvaeuk81aj" path="res://assets/sfx/orpheus.mp3" id="5_yktq2"]
+[ext_resource type="AudioStream" uid="uid://detjdy223rmi3" path="res://assets/sfx/orpheus_boom.mp3" id="6_x7djv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oars5"]
 atlas = ExtResource("3_5tlob")
@@ -35,6 +37,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ct0bw")
+}, {
+"duration": 1.0,
+"texture": null
 }],
 "loop": false,
 "name": &"default",
@@ -45,6 +50,7 @@ animations = [{
 
 [node name="OrpheusBullet" instance=ExtResource("1_5tlob")]
 script = ExtResource("2_oars5")
+tower = 2
 
 [node name="BulletSprite" parent="." index="0"]
 scale = Vector2(2.64, 2.64)
@@ -58,5 +64,14 @@ sprite_frames = SubResource("SpriteFrames_f5xmi")
 
 [node name="AOECollisionShape" parent="AOEArea" index="0"]
 shape = SubResource("CircleShape2D_oars5")
+
+[node name="ShootAudio" parent="." index="3"]
+stream = ExtResource("5_yktq2")
+volume_db = -5.0
+
+[node name="HitAudio" parent="." index="4"]
+stream = ExtResource("6_x7djv")
+volume_db = -15.0
+pitch_scale = 5.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

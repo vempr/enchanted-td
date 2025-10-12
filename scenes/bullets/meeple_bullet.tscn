@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://vb885bsw1nx7"]
+[gd_scene load_steps=13 format=3 uid="uid://vb885bsw1nx7"]
 
 [ext_resource type="PackedScene" uid="uid://jqukhypvfool" path="res://scenes/bullet.tscn" id="1_0u2ud"]
 [ext_resource type="Script" uid="uid://swyxfh2pylo8" path="res://scripts/bullets/explosive_bullet.gd" id="2_leby8"]
 [ext_resource type="Texture2D" uid="uid://blgrigcec3ynr" path="res://assets/towers/meeple_fire.png" id="2_qanjv"]
 [ext_resource type="Texture2D" uid="uid://b4bn8ht10p2kt" path="res://assets/animations/blue_explosion.png" id="3_8lbua"]
+[ext_resource type="AudioStream" uid="uid://cyp62yck2xnab" path="res://assets/sfx/meeple.mp3" id="5_7y1gy"]
+[ext_resource type="AudioStream" uid="uid://2xg8kjuhlqi8" path="res://assets/sfx/meeple_boom.mp3" id="6_r6g85"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_leby8"]
 atlas = ExtResource("3_8lbua")
@@ -35,6 +37,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jnplq")
+}, {
+"duration": 1.0,
+"texture": null
 }],
 "loop": false,
 "name": &"default",
@@ -57,5 +62,14 @@ frame_progress = 0.0329994
 
 [node name="AOECollisionShape" parent="AOEArea" index="0"]
 shape = SubResource("CircleShape2D_leby8")
+
+[node name="ShootAudio" parent="." index="3"]
+stream = ExtResource("5_7y1gy")
+volume_db = -20.0
+pitch_scale = 1.5
+
+[node name="HitAudio" parent="." index="4"]
+stream = ExtResource("6_r6g85")
+volume_db = -20.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

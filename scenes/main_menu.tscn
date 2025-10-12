@@ -1,9 +1,8 @@
-[gd_scene load_steps=15 format=3 uid="uid://bosvouxcyejgi"]
+[gd_scene load_steps=14 format=3 uid="uid://bosvouxcyejgi"]
 
 [ext_resource type="Script" uid="uid://cc2ro3a3c6scl" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ekxnf"]
 [ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="3_bqqt6"]
-[ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_lgwnu"]
 [ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="4_wu84c"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="5_8ln24"]
 [ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="6_5dd4i"]
@@ -106,38 +105,49 @@ autowrap_mode = 2
 [node name="Controls" type="Label" parent="CanvasLayer"]
 offset_left = 1307.0
 offset_top = 414.0
-offset_right = 2109.0
-offset_bottom = 674.0
+offset_right = 2000.0
+offset_bottom = 683.0
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 30
 text = "Controls (viewable when pausing game):
-- Left click to select tower and view tower/enemy stats
+
+- Left click to select tower to place
+- Left click to view placed tower/enemy stats
 - [E] to place selected tower, [Q] to deselect tower to place
-- Hover and right click on tower card (bottom right) to view stats
-- [1-5] to quick select tower to place
+- Hover and right click on available tower card (bottom right) to view stats
+- [1-5] to quick select available tower to place
 - [X] to quick \"retire\" clicked on tower"
 autowrap_mode = 2
 
-[node name="ToggleEasyModeButton" type="CheckButton" parent="CanvasLayer"]
-offset_left = 357.0
-offset_top = 350.0
-offset_right = 744.0
-offset_bottom = 411.0
-size_flags_stretch_ratio = 0.0
+[node name="EasyModeButton" type="Button" parent="CanvasLayer"]
+unique_name_in_owner = true
+z_index = 1
+offset_left = 724.0
+offset_top = 367.0
+offset_right = 818.0
+offset_bottom = 404.0
 theme_override_fonts/font = ExtResource("2_ekxnf")
-theme_override_font_sizes/font_size = 35
-theme_override_styles/focus = ExtResource("4_lgwnu")
-theme_override_styles/disabled_mirrored = ExtResource("4_lgwnu")
-theme_override_styles/disabled = ExtResource("4_lgwnu")
-theme_override_styles/hover_pressed_mirrored = ExtResource("4_lgwnu")
-theme_override_styles/hover_pressed = ExtResource("4_lgwnu")
-theme_override_styles/hover_mirrored = ExtResource("4_lgwnu")
-theme_override_styles/hover = ExtResource("4_lgwnu")
-theme_override_styles/pressed_mirrored = ExtResource("4_lgwnu")
-theme_override_styles/pressed = ExtResource("4_lgwnu")
-theme_override_styles/normal_mirrored = ExtResource("4_lgwnu")
-theme_override_styles/normal = ExtResource("4_lgwnu")
-keep_pressed_outside = true
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = ExtResource("3_bqqt6")
+theme_override_styles/disabled_mirrored = ExtResource("3_bqqt6")
+theme_override_styles/disabled = ExtResource("3_bqqt6")
+theme_override_styles/hover_pressed_mirrored = ExtResource("3_bqqt6")
+theme_override_styles/hover_pressed = ExtResource("3_bqqt6")
+theme_override_styles/hover_mirrored = ExtResource("3_bqqt6")
+theme_override_styles/hover = ExtResource("3_bqqt6")
+theme_override_styles/pressed_mirrored = ExtResource("3_bqqt6")
+theme_override_styles/pressed = ExtResource("3_bqqt6")
+theme_override_styles/normal_mirrored = ExtResource("3_bqqt6")
+theme_override_styles/normal = ExtResource("3_bqqt6")
+text = "Inactive"
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 356.0
+offset_top = 366.0
+offset_right = 835.0
+offset_bottom = 435.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 36
 text = "Easy Mode (100000 Mana)"
 
 [node name="Boss" type="Sprite2D" parent="."]
@@ -192,11 +202,11 @@ rotation = 0.49131
 scale = Vector2(0.425, 0.425)
 texture = ExtResource("10_1ajci")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-z_index = -1
+[node name="BlackOverlay" type="ColorRect" parent="."]
+z_index = -2
 offset_right = 2552.0
 offset_bottom = 1384.0
 color = Color(0, 0, 0, 0.627451)
 
 [connection signal="pressed" from="CanvasLayer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="toggled" from="CanvasLayer/ToggleEasyModeButton" to="." method="_on_toggle_easy_mode_button_toggled"]
+[connection signal="pressed" from="CanvasLayer/EasyModeButton" to="." method="_on_easy_mode_button_pressed"]

@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://d1tf2q1kxn420"]
+[gd_scene load_steps=9 format=3 uid="uid://d1tf2q1kxn420"]
 
 [ext_resource type="PackedScene" uid="uid://d3r16mar72tkq" path="res://scenes/tower.tscn" id="1_1sihw"]
 [ext_resource type="Texture2D" uid="uid://cx7pffqcmnixq" path="res://assets/towers/hope_beacon.png" id="2_3r285"]
 [ext_resource type="Script" uid="uid://cl8d0ykqew71d" path="res://scripts/towers/beacon.gd" id="2_424tm"]
 [ext_resource type="Texture2D" uid="uid://c6dqhwoejqoqf" path="res://assets/art/hope_beacon.png" id="3_1sihw"]
 [ext_resource type="PackedScene" uid="uid://ccyh4xin7gduu" path="res://scenes/collision_shapes/beacon_collision_shape.tscn" id="4_1sihw"]
+[ext_resource type="AudioStream" uid="uid://drxy7if1m3txk" path="res://assets/sfx/beacon.mp3" id="6_tsciu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_424tm"]
 radius = 0.01
@@ -72,5 +73,10 @@ curve = SubResource("Curve2D_1sihw")
 unique_name_in_owner = true
 position = Vector2(1, -50)
 rotation = 0.775497
+
+[node name="BeaconAudio" type="AudioStreamPlayer" parent="." index="11"]
+stream = ExtResource("6_tsciu")
+volume_db = -30.0
+autoplay = true
 
 [connection signal="timeout" from="AuraTimer" to="." method="_on_aura_timer_timeout"]

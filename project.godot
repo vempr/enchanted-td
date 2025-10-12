@@ -15,8 +15,10 @@ universal_fade/patterns_directory="res://addons/UniversalFade/Patterns"
 [application]
 
 config/name="enchanted-td"
-run/main_scene="uid://md0ny7oroh31"
+run/main_scene="uid://bosvouxcyejgi"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://dp5r3q0l68d1t"
 config/icon="res://icon.svg"
 
 [autoload]

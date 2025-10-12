@@ -117,7 +117,8 @@ func _on_dialog_timer_timeout() -> void:
 			m.total_messages_in_wave = 1
 			m.message_i = 0
 			
-			add_child(m)
+			%Messages.add_child(m)
+			play_audio(message_info.character)
 			return
 		
 		# there are 3 messages in last dialog
@@ -127,6 +128,8 @@ func _on_dialog_timer_timeout() -> void:
 			
 			if i != 0:
 				m.visible = false
+			else:
+				play_audio(message_info.character)
 				
 			m.character = message_info.character
 			m.message = message_info.message
@@ -136,7 +139,7 @@ func _on_dialog_timer_timeout() -> void:
 			m.next_message.connect(_on_next_message)
 			
 			last_messages.append(m)
-			add_child(m)
+			%Messages.add_child(m)
 
 
 func _on_next_message(next_message_i: int) -> void:
@@ -144,17 +147,28 @@ func _on_next_message(next_message_i: int) -> void:
 		return
 	
 	last_messages[next_message_i - 1].visible = false
-	last_messages[next_message_i].visible = true
-	
+	var next_message = last_messages[next_message_i]
+	next_message.visible = true
+	play_audio(next_message.character)
 
 
 func _on_next_round_timer_timeout() -> void:
 	if messages.has(GLOBAL.wave - 1) && GLOBAL.wave != GLOBAL.MAX_WAVE:
-		for message in get_children():
+		for message in %Messages.get_children():
 			message.fade_away()
 
 
 func _on_skip_round_button_pressed() -> void:
-	if messages.has(GLOBAL.wave) && GLOBAL.wave != GLOBAL.MAX_WAVE:
-		for message in get_children():
+	if messages.has(GLOBAL.wave - 1) && GLOBAL.wave != GLOBAL.MAX_WAVE:
+		for message in %Messages.get_children():
 			message.fade_away()
+
+
+func play_audio(character: String) -> void:
+	match character:
+		"Heidi":
+			%HeidiTalking.play()
+		"Orpheus":
+			%OrpheusTalking.play()
+		"O.L.I.V.E":
+			%OliveTalking.play()

@@ -1,15 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://dnbfoj2v1lsfw"]
+[gd_scene load_steps=9 format=3 uid="uid://dnbfoj2v1lsfw"]
 
 [ext_resource type="PackedScene" uid="uid://jqukhypvfool" path="res://scenes/bullet.tscn" id="1_mtrnp"]
 [ext_resource type="Texture2D" uid="uid://bk3oq6cybk7is" path="res://assets/towers/heidi_bullet.png" id="2_h1fwr"]
 [ext_resource type="Script" uid="uid://csdk4m5b1l78m" path="res://scripts/bullets/heidi_bullet.gd" id="2_wjyya"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="4_wi225"]
 [ext_resource type="Texture2D" uid="uid://urcugfckbomr" path="res://assets/towers/heidi_splash.png" id="5_0stvt"]
+[ext_resource type="AudioStream" uid="uid://cenf6nxy0tnn" path="res://assets/sfx/heidi.mp3" id="6_bhjf6"]
+[ext_resource type="AudioStream" uid="uid://c5m5rdm0bof7v" path="res://assets/sfx/heidi_boom.mp3" id="7_up7fy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0stvt"]
 
 [node name="HeidiBullet" instance=ExtResource("1_mtrnp")]
 script = ExtResource("2_wjyya")
+tower = 1
 
 [node name="BulletSprite" parent="." index="0"]
 scale = Vector2(2.325, 2.325)
@@ -41,3 +44,14 @@ shape = SubResource("CircleShape2D_0stvt")
 visible = false
 scale = Vector2(3.01, 3.01)
 texture = ExtResource("5_0stvt")
+
+[node name="ShootAudio" parent="." index="4"]
+stream = ExtResource("6_bhjf6")
+volume_db = -15.0
+pitch_scale = 2.0
+stream_paused = true
+
+[node name="HitAudio" parent="." index="5"]
+stream = ExtResource("7_up7fy")
+volume_db = -15.0
+pitch_scale = 1.5

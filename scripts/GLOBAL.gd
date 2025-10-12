@@ -1,5 +1,13 @@
 extends Node
 
+func _ready():
+	var music_player = AudioStreamPlayer.new()
+	add_child(music_player)
+
+	music_player.stream = load("res://assets/sfx/CELTIC FANTASY MUSIC.mp3")
+	music_player.play()
+
+
 var easy_mode := false
 const STARTING_MANA = 60
 const STARTING_EASY_MODE_MANA = 100000
@@ -151,7 +159,7 @@ const ENEMIES := {
 	},
 	ENEMY.OLIVE: {
 		"name": "Overlord of Looming Interdimensional Void Entities",
-		"health": 50,
+		"health": 5000,
 		"speed": 30,
 		"mana": 10000,
 		"description": "O.L.I.V.E: The final boss who can spawn any other troop type."

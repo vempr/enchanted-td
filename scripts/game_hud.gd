@@ -148,6 +148,7 @@ func _on_skip_round_button_pressed() -> void:
 
 
 func _on_enemies_game_win() -> void:
+	%DeadAudio.play()
 	await get_tree().create_timer(0.5).timeout
 	var win_screen = %GameWinPanel
 	

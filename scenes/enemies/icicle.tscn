@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://iyg2p7x387r7"]
+[gd_scene load_steps=13 format=3 uid="uid://iyg2p7x387r7"]
 
 [ext_resource type="PackedScene" uid="uid://kdgfe10gt3oq" path="res://scenes/enemy.tscn" id="1_qoue0"]
 [ext_resource type="Texture2D" uid="uid://bhtrgnqy3kkv0" path="res://assets/enemies/icicle.png" id="2_qoue0"]
 [ext_resource type="Script" uid="uid://bpu6cgaejk41b" path="res://scripts/enemies/icicle.gd" id="2_vqi30"]
 [ext_resource type="Texture2D" uid="uid://dp5r3q0l68d1t" path="res://assets/art/icicle.png" id="3_qoue0"]
 [ext_resource type="Texture2D" uid="uid://blxk8k8q62hf0" path="res://assets/enemies/icicle_area.png" id="4_xdvae"]
+[ext_resource type="AudioStream" uid="uid://ct7b0kpktxi53" path="res://assets/sfx/icicle.mp3" id="6_eba2x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gn1yj"]
 radius = 13.0384
@@ -90,6 +91,11 @@ libraries = {
 &"": SubResource("AnimationLibrary_vqi30")
 }
 autoplay = "new_animation"
+
+[node name="IcicleAudio" type="AudioStreamPlayer" parent="." index="8"]
+stream = ExtResource("6_eba2x")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="area_entered" from="FreezeArea" to="." method="_on_freeze_area_area_entered"]
 [connection signal="area_exited" from="FreezeArea" to="." method="_on_freeze_area_area_exited"]

@@ -1,6 +1,7 @@
 extends Node2D
 
 func _ready() -> void:
+	update_button_text()
 	get_tree().paused = false
 
 
@@ -10,5 +11,13 @@ func _on_play_button_pressed() -> void:
 	Fade.fade_in()
 
 
-func _on_toggle_easy_mode_button_toggled(toggled_on: bool) -> void:
-	GLOBAL.easy_mode = toggled_on
+func _on_easy_mode_button_pressed() -> void:
+	GLOBAL.easy_mode = !GLOBAL.easy_mode
+	update_button_text()
+
+
+func update_button_text() -> void:
+	if GLOBAL.easy_mode:
+		%EasyModeButton.text = "Active"
+	else:
+		%EasyModeButton.text = "Inactive"
