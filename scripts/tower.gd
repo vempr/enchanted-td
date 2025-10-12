@@ -309,19 +309,19 @@ func _on_range_area_area_exited(area: Area2D) -> void:
 		enemies_in_range.erase(enemy)
 
 	if enemy == current_target:
-		if enemies_in_range.size() > 0:
+		if enemies_in_range.size() > 0 and is_instance_valid(enemies_in_range[0]):
 			_set_new_target(enemies_in_range[0])
 		else:
 			_set_new_target(null)
 
 
 func _set_new_target(enemy: Node) -> void:
-	current_target = enemy
-	
 	if not is_instance_valid(self):
 		return
 	if not %ShootTimer:
 		return
+	
+	current_target = enemy
 	
 	if enemy and fr != null:
 		if not %ShootTimer.is_stopped():

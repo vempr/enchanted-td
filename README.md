@@ -1,3 +1,25 @@
+# enchanted-td
+is a magical tower defense game where you take command, protecting your castle from waves of creatures born from the void.
+Your army is filled with wizards, each with their own powers and personalities, that fight by your side
+to hold back the darkness!
+
+## Controls
+- Left click to select tower to place
+- Left click to view placed tower/enemy stats
+- [E] to place selected tower, [Q] to deselect tower to place
+- Hover and right click on available tower card (bottom right) to view stats
+- [1-5] to quick select available tower to place
+- [X] to quick "retire" clicked on tower
+
+## Gallery
+
+## Local installation
+The game can be played online at https://vempr.itch.io/enchanted-td.
+You can also build it locally:
+1. Clone the repository
+2. Open it in the Godot editor (and build it)
+3. Done!
+
 ## Assets used for this game
 
 Font: https://fonts.google.com/specimen/Jersey+25

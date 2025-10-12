@@ -1,6 +1,16 @@
 extends Node2D
 
 func _ready() -> void:
+	Engine.set_max_fps(60)
+	Engine.physics_ticks_per_second = 60
+	
+	if OS.has_feature("JavaScript"):
+		JavaScriptBridge.eval("""
+			window.addEventListener('error', function(e) {
+				console.error('Godot Web Error:', e.error);
+			});
+		""", true)
+	
 	update_button_text()
 	get_tree().paused = false
 

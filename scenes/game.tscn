@@ -580,6 +580,7 @@ scale = Vector2(0.425, 0.425)
 texture = ExtResource("20_bhx41")
 
 [node name="Description" type="Label" parent="GameHUD/GameWinPanel"]
+layout_mode = 0
 offset_left = 333.0
 offset_top = 253.0
 offset_right = 1406.0
@@ -590,6 +591,7 @@ text = "Together with your trusty towers standing proudly by your side, you've t
 autowrap_mode = 2
 
 [node name="Title" type="Label" parent="GameHUD/GameWinPanel"]
+layout_mode = 0
 offset_left = 331.0
 offset_top = 140.0
 offset_right = 1404.0
@@ -599,6 +601,7 @@ theme_override_font_sizes/font_size = 100
 text = "You Trimuph!"
 
 [node name="TryAgainButton" type="Button" parent="GameHUD/GameWinPanel"]
+layout_mode = 0
 offset_left = 741.0
 offset_top = 481.0
 offset_right = 1302.0
@@ -619,6 +622,7 @@ theme_override_styles/normal = ExtResource("16_ssvqc")
 text = "Play Again"
 
 [node name="MainMenuButton" type="Button" parent="GameHUD/GameWinPanel"]
+layout_mode = 0
 offset_left = 741.0
 offset_top = 623.0
 offset_right = 1302.0

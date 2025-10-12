@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1y7463hmu8b4"
+path="res://.godot/imported/Epic Heroic Fantasy Music (Copyright Free).mp3-fe54a838351c1bc2c063e49a3f90c987.mp3str"
+
+[deps]
+
+source_file="res://assets/sfx/Epic Heroic Fantasy Music (Copyright Free).mp3"
+dest_files=["res://.godot/imported/Epic Heroic Fantasy Music (Copyright Free).mp3-fe54a838351c1bc2c063e49a3f90c987.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

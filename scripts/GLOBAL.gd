@@ -4,7 +4,10 @@ func _ready():
 	var music_player = AudioStreamPlayer.new()
 	add_child(music_player)
 
-	music_player.stream = load("res://assets/sfx/CELTIC FANTASY MUSIC.mp3")
+	# music_player.stream = load("res://assets/sfx/CELTIC FANTASY MUSIC.mp3")
+	# cant use old music bc too big for web export, it was so good :(
+	music_player.stream = load("res://assets/sfx/Epic Heroic Fantasy Music (Copyright Free).mp3")
+	music_player.volume_db = -20.0
 	music_player.play()
 
 

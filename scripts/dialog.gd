@@ -108,6 +108,11 @@ var last_messages: Array[Panel] = []
 
 func _on_dialog_timer_timeout() -> void:
 	if messages.has(GLOBAL.wave):
+		for msg in last_messages:
+			if is_instance_valid(msg):
+				msg.queue_free()
+		last_messages.clear()
+		
 		if messages[GLOBAL.wave].size() == 1:
 			var message_info = messages[GLOBAL.wave][0]
 			var m = MessageScene.instantiate()
@@ -143,13 +148,16 @@ func _on_dialog_timer_timeout() -> void:
 
 
 func _on_next_message(next_message_i: int) -> void:
-	if next_message_i > 2:
+	if next_message_i > 2 || next_message_i >= last_messages.size():
 		return
 	
-	last_messages[next_message_i - 1].visible = false
-	var next_message = last_messages[next_message_i]
-	next_message.visible = true
-	play_audio(next_message.character)
+	if next_message_i - 1 >= 0 && next_message_i - 1 < last_messages.size():
+		last_messages[next_message_i - 1].visible = false
+	
+	if next_message_i < last_messages.size():
+		var next_message = last_messages[next_message_i]
+		next_message.visible = true
+		play_audio(next_message.character)
 
 
 func _on_next_round_timer_timeout() -> void:

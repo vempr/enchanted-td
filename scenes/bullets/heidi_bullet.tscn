@@ -49,7 +49,6 @@ texture = ExtResource("5_0stvt")
 stream = ExtResource("6_bhjf6")
 volume_db = -15.0
 pitch_scale = 2.0
-stream_paused = true
 
 [node name="HitAudio" parent="." index="5"]
 stream = ExtResource("7_up7fy")

@@ -88,6 +88,10 @@ sell_tower={
 ]
 }
 
+[memory]
+
+limits/message_queue/max_size_mb=64
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
