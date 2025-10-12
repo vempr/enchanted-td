@@ -100,6 +100,9 @@ func _process(_delta: float) -> void:
 		else:
 			%BuyButton.visible = false
 			%DisabledButton.visible = true
+	
+	if %TowerStats.visible && Input.is_action_just_pressed("sell_tower"):
+		_on_delete_button_pressed()
 
 
 func set_show_hitbox(b: bool) -> void:

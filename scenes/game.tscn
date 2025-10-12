@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://md0ny7oroh31"]
+[gd_scene load_steps=41 format=3 uid="uid://md0ny7oroh31"]
 
 [ext_resource type="Script" uid="uid://b63h4o6j5f166" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="2_lbhrr"]
@@ -18,19 +18,17 @@
 [ext_resource type="Script" uid="uid://buoly27gpdwp5" path="res://scripts/ingame_towers.gd" id="14_trtic"]
 [ext_resource type="Script" uid="uid://batfo44ysoqes" path="res://scripts/ingame_enemies.gd" id="15_ir15t"]
 [ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="16_ssvqc"]
+[ext_resource type="Script" uid="uid://ddvsr1j8yvkj7" path="res://scripts/dialog.gd" id="17_1kice"]
+[ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="17_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://dp5r3q0l68d1t" path="res://assets/art/icicle.png" id="18_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="19_pl11u"]
+[ext_resource type="Texture2D" uid="uid://c4tmrcw8mtji7" path="res://assets/art/minimeeple.png" id="20_bhx41"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(1, 0, 0, 0.117647)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc0e3"]
 bg_color = Color(0, 0.701961, 0.227451, 0.392157)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
-bg_color = Color(0, 0, 0, 0.588235)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trtic"]
 size = Vector2(219, 1157)
@@ -102,6 +100,7 @@ texture = ExtResource("2_lbhrr")
 
 [node name="GameHUD" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
+layer = 2
 script = ExtResource("3_0tnpc")
 
 [node name="WaveLabel" type="Label" parent="GameHUD"]
@@ -354,6 +353,7 @@ text = "Skip Wave?"
 
 [node name="GameOverPanel" type="Panel" parent="GameHUD"]
 unique_name_in_owner = true
+process_mode = 3
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -429,6 +429,7 @@ text = "Main Menu"
 unique_name_in_owner = true
 process_mode = 3
 visible = false
+z_index = 10
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -509,63 +510,121 @@ theme_override_fonts/font = ExtResource("3_iywne")
 theme_override_font_sizes/font_size = 30
 text = "Controls:
 - Left click to select tower and view tower/enemy stats
-- [E] to place selected tower, [X] to deselect tower to place
+- [E] to place selected tower, [Q] to deselect tower to place
 - Hover and right click on tower card (bottom right) to view stats
-"
+- [1-5] to quick select tower to place
+- [X] to quick \"retire\" clicked on tower"
 autowrap_mode = 2
+
+[node name="GameWinPanel" type="Panel" parent="GameHUD"]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+offset_right = 2222.0
+offset_bottom = 1179.0
+
+[node name="Boss" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(91, 1031)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("17_bt5mj")
+
+[node name="Icicle" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(1817, 970)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("18_e1j6l")
+
+[node name="Goliath" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(2098, 1005)
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("19_pl11u")
+flip_h = true
+
+[node name="Heidi" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(37, 250)
+rotation = 0.490438
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("9_kvpfn")
+
+[node name="Orpheus" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(400, 1010)
+rotation = 0.148353
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("4_lbhrr")
+
+[node name="Minimeeple" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(2055.03, 174.03)
+rotation = 0.49131
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("20_bhx41")
+
+[node name="Minimeeple2" type="Sprite2D" parent="GameHUD/GameWinPanel"]
+position = Vector2(1721.62, -6.38187)
+rotation = 0.49131
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("20_bhx41")
+
+[node name="Description" type="Label" parent="GameHUD/GameWinPanel"]
+offset_left = 333.0
+offset_top = 253.0
+offset_right = 1406.0
+offset_bottom = 454.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 40
+text = "Together with your trusty towers standing proudly by your side, you've turned the tide against the shadowy onslaught! The castle gates remain strong, the skies have cleared, and cheers of victory echo through the ramparts. Your legendary defense will be sung about for ages to come! "
+autowrap_mode = 2
+
+[node name="Title" type="Label" parent="GameHUD/GameWinPanel"]
+offset_left = 331.0
+offset_top = 140.0
+offset_right = 1404.0
+offset_bottom = 241.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 100
+text = "You Trimuph!"
+
+[node name="TryAgainButton" type="Button" parent="GameHUD/GameWinPanel"]
+offset_left = 741.0
+offset_top = 481.0
+offset_right = 1302.0
+offset_bottom = 611.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/focus = ExtResource("16_ssvqc")
+theme_override_styles/disabled_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/disabled = ExtResource("16_ssvqc")
+theme_override_styles/hover_pressed_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/hover_pressed = ExtResource("16_ssvqc")
+theme_override_styles/hover_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/hover = ExtResource("16_ssvqc")
+theme_override_styles/pressed_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/pressed = ExtResource("16_ssvqc")
+theme_override_styles/normal_mirrored = ExtResource("16_ssvqc")
+theme_override_styles/normal = ExtResource("16_ssvqc")
+text = "Play Again"
+
+[node name="MainMenuButton" type="Button" parent="GameHUD/GameWinPanel"]
+offset_left = 741.0
+offset_top = 623.0
+offset_right = 1302.0
+offset_bottom = 753.0
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/focus = ExtResource("14_ca42v")
+theme_override_styles/disabled_mirrored = ExtResource("14_ca42v")
+theme_override_styles/disabled = ExtResource("14_ca42v")
+theme_override_styles/hover_pressed_mirrored = ExtResource("14_ca42v")
+theme_override_styles/hover_pressed = ExtResource("14_ca42v")
+theme_override_styles/hover_mirrored = ExtResource("14_ca42v")
+theme_override_styles/hover = ExtResource("14_ca42v")
+theme_override_styles/pressed_mirrored = ExtResource("14_ca42v")
+theme_override_styles/pressed = ExtResource("14_ca42v")
+theme_override_styles/normal_mirrored = ExtResource("14_ca42v")
+theme_override_styles/normal = ExtResource("14_ca42v")
+text = "Main Menu"
 
 [node name="Dialog" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="Panel" type="Panel" parent="Dialog"]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -430.0
-offset_top = -232.0
-offset_right = 430.0
-offset_bottom = -44.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
-
-[node name="Name" type="Label" parent="Dialog/Panel"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -273.0
-offset_top = -37.0
-offset_right = -51.0
-offset_bottom = 34.0
-grow_horizontal = 0
-theme_override_fonts/font = ExtResource("3_iywne")
-theme_override_font_sizes/font_size = 70
-text = "Orpheus"
-horizontal_alignment = 2
-
-[node name="Message" type="Label" parent="Dialog/Panel"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -539.0
-offset_top = 37.0
-offset_right = -25.0
-offset_bottom = 166.0
-grow_horizontal = 0
-theme_override_fonts/font = ExtResource("3_iywne")
-theme_override_font_sizes/font_size = 30
-text = "Do not underestimate them, little witch. Darkness festers in their ranks… even a pawn can tip the board."
-horizontal_alignment = 2
-autowrap_mode = 2
-
-[node name="Character" type="Sprite2D" parent="Dialog/Panel"]
-position = Vector2(120, 4)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_lbhrr")
+unique_name_in_owner = true
+script = ExtResource("17_1kice")
 
 [node name="Towers" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -661,6 +720,11 @@ wait_time = 40.0
 one_shot = true
 autostart = true
 
+[node name="DialogTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+autostart = true
+
 [connection signal="disable_tower_hitboxes" from="." to="Towers" method="_on_game_disable_tower_hitboxes"]
 [connection signal="enable_tower_hitboxes" from="." to="Towers" method="_on_game_enable_tower_hitboxes"]
 [connection signal="tower_bought" from="." to="GameHUD" method="_on_game_tower_bought"]
@@ -671,11 +735,17 @@ autostart = true
 [connection signal="pressed" from="GameHUD/InformationPanel/HideButton" to="GameHUD" method="_on_hide_button_pressed"]
 [connection signal="pressed" from="GameHUD/SpeedButton" to="GameHUD" method="_on_speed_button_pressed"]
 [connection signal="pressed" from="GameHUD/SkipRoundButton" to="GameHUD" method="_on_skip_round_button_pressed"]
+[connection signal="pressed" from="GameHUD/SkipRoundButton" to="Dialog" method="_on_skip_round_button_pressed"]
 [connection signal="pressed" from="GameHUD/GameOverPanel/TryAgainButton" to="GameHUD" method="_on_try_again_button_pressed"]
 [connection signal="pressed" from="GameHUD/GameOverPanel/MainMenuButton" to="GameHUD" method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="GameHUD/PausePanel/ContinueButton" to="GameHUD" method="_on_continue_button_pressed"]
 [connection signal="pressed" from="GameHUD/PausePanel/MainMenuButton" to="GameHUD" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="GameHUD/GameWinPanel/TryAgainButton" to="GameHUD" method="_on_try_again_button_pressed"]
+[connection signal="pressed" from="GameHUD/GameWinPanel/MainMenuButton" to="GameHUD" method="_on_main_menu_button_pressed"]
 [connection signal="update" from="Towers" to="GameHUD" method="_on_towers_update"]
+[connection signal="game_win" from="Enemies" to="GameHUD" method="_on_enemies_game_win"]
 [connection signal="update" from="Enemies" to="GameHUD" method="_on_enemies_update"]
 [connection signal="timeout" from="ShowSkipTimer" to="GameHUD" method="_on_show_skip_timer_timeout"]
 [connection signal="timeout" from="NextRoundTimer" to="." method="_on_next_round_timer_timeout"]
+[connection signal="timeout" from="NextRoundTimer" to="Dialog" method="_on_next_round_timer_timeout"]
+[connection signal="timeout" from="DialogTimer" to="Dialog" method="_on_dialog_timer_timeout"]

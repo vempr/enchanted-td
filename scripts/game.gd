@@ -12,6 +12,8 @@ var last_tower_preview_scene: Node2D
 
 
 func _ready() -> void:
+	get_tree().paused = false
+	GLOBAL.reset_game()
 	%GameHUD.preview_tower.connect(_on_preview_tower)
 	%Enemies.spawn_enemies()
 
@@ -34,6 +36,22 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("deselect_tower"):
 		disable_tower_hitboxes.emit()
 		free_last_tower_preview_scene()
+	
+	if Input.is_action_just_pressed("preview_meeple"):
+		if GLOBAL.TOWER_COSTS[GLOBAL.TOWER.MEEPLE] <= GLOBAL.PLAYER.mana:
+			_on_preview_tower(GLOBAL.TOWER.MEEPLE)
+	if Input.is_action_just_pressed("preview_heidi"):
+		if GLOBAL.TOWER_COSTS[GLOBAL.TOWER.HEIDI] <= GLOBAL.PLAYER.mana:
+			_on_preview_tower(GLOBAL.TOWER.HEIDI)
+	if Input.is_action_just_pressed("preview_orpheus"):
+		if GLOBAL.TOWER_COSTS[GLOBAL.TOWER.ORPHEUS] <= GLOBAL.PLAYER.mana:
+			_on_preview_tower(GLOBAL.TOWER.ORPHEUS)
+	if Input.is_action_just_pressed("preview_beacon"):
+		if GLOBAL.TOWER_COSTS[GLOBAL.TOWER.BEACON] <= GLOBAL.PLAYER.mana:
+			_on_preview_tower(GLOBAL.TOWER.BEACON)
+	if Input.is_action_just_pressed("preview_well"):
+		if GLOBAL.TOWER_COSTS[GLOBAL.TOWER.WELL] <= GLOBAL.PLAYER.mana:
+			_on_preview_tower(GLOBAL.TOWER.WELL)
 
 
 func _on_preview_tower(tower) -> void:
@@ -69,11 +87,12 @@ func _on_tower_unoverlapping() -> void:
 
 
 func _on_next_round_timer_timeout() -> void:
-	if GLOBAL.wave == GLOBAL.MAX_WAVE:
+	if GLOBAL.wave >= GLOBAL.MAX_WAVE:
 		return
 	
 	GLOBAL.wave += 1
 	%Enemies.spawn_enemies()
 	%NextRoundTimer.start(GLOBAL.WAVE_MAX_TIME)
 	%ShowSkipTimer.start(20.0)
+	%DialogTimer.start(1.0)
 	%SkipRoundButton.visible = false

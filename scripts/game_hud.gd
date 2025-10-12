@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 	update_mana_count()
 	%WaveLabel.text = "Wave " + str(GLOBAL.wave) + "/30"
 	
-	if Input.is_action_just_pressed("pause_game"):
+	if Input.is_action_just_pressed("pause_game") && %GameWinPanel.visible == false:
 		%PausePanel.visible = !%PausePanel.visible
 		get_tree().paused = %PausePanel.visible
 
@@ -90,7 +90,7 @@ func _on_towers_update() -> void:
 func _on_enemies_update() -> void:
 	if GLOBAL.PLAYER.health <= 0.0:
 		Engine.time_scale = 1.0
-		%HealthLabel.text = "You died.."
+		%HealthLabel.text = "You failed the siege.."
 		%HealthProgressBar.value = 0.0
 		
 		%GameOverPanel.visible = true
@@ -98,6 +98,7 @@ func _on_enemies_update() -> void:
 		var tween = create_tween()
 		tween.tween_property(%GameOverPanel, "modulate:a", 1.0, 2.0)
 		await tween.finished
+		get_tree().paused = true
 		return
 	
 	%HealthLabel.text = str(roundi(GLOBAL.PLAYER.health)) + " Health Remaining"
@@ -136,9 +137,22 @@ func _on_continue_button_pressed() -> void:
 
 
 func _on_show_skip_timer_timeout() -> void:
+	if GLOBAL.wave == GLOBAL.MAX_WAVE:
+		return
 	%SkipRoundButton.visible = true
 
 
 func _on_skip_round_button_pressed() -> void:
 	%NextRoundTimer.start(0.001)
 	%SkipRoundButton.visible = false
+
+
+func _on_enemies_game_win() -> void:
+	await get_tree().create_timer(0.5).timeout
+	var win_screen = %GameWinPanel
+	
+	win_screen.modulate.a = 0.0
+	win_screen.visible = true
+	
+	var tween = create_tween()
+	tween.tween_property(win_screen, "modulate:a", 1.0, 2.0)

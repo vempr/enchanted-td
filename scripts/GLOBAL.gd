@@ -1,6 +1,8 @@
 extends Node
 
-const STARTING_MANA = 1000
+var easy_mode := false
+const STARTING_MANA = 60
+const STARTING_EASY_MODE_MANA = 100000
 const STARTING_HEALTH = 150
 const MAX_WAVE = 30
 const WAVE_MAX_TIME := 40.0
@@ -106,8 +108,13 @@ func tower_name(tower: TOWER) -> String:
 
 func reset_game() -> void:
 	Engine.time_scale = 1.0
+	enemies_in_wave = 0
 	PLAYER.health = STARTING_HEALTH
-	PLAYER.mana = STARTING_MANA
+	
+	if easy_mode:
+		PLAYER.mana = STARTING_EASY_MODE_MANA
+	else:
+		PLAYER.mana = STARTING_MANA
 
 # Enemies
 
@@ -137,16 +144,16 @@ const ENEMIES := {
 	},
 	ENEMY.GOLIATH: {
 		"name": "Goliath",
-		"health": 300,
+		"health": 400,
 		"speed": 40,
 		"mana": 100,
 		"description": "A massive meeple with incredible durability. Slow but very hard to bring down."
 	},
 	ENEMY.OLIVE: {
 		"name": "Overlord of Looming Interdimensional Void Entities",
-		"health": 1000,
+		"health": 50,
 		"speed": 30,
-		"mana": 1000,
+		"mana": 10000,
 		"description": "O.L.I.V.E: The final boss who can spawn any other troop type."
 	}
 }

@@ -1,3 +1,107 @@
-[gd_scene format=3 uid="uid://blxj1h31w4wou"]
+[gd_scene load_steps=8 format=3 uid="uid://dsdb2o73bbv3m"]
 
-[node name="DialogMessage" type="Node2D"]
+[ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="1_54dxf"]
+[ext_resource type="Script" uid="uid://d0s7esb8pgoxy" path="res://scripts/dialog_message.gd" id="1_x0kc5"]
+[ext_resource type="Texture2D" uid="uid://cjnhlottewfnl" path="res://assets/art/orpheus.png" id="2_x0kc5"]
+[ext_resource type="Texture2D" uid="uid://c3xgr1i4vlw8h" path="res://assets/art/heidi.png" id="4_0p0oc"]
+[ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="5_gq4t1"]
+[ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="6_rhi6t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+bg_color = Color(0, 0, 0, 0.588235)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="DialogMessage" type="Panel"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -232.0
+offset_right = 430.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
+script = ExtResource("1_x0kc5")
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -273.0
+offset_top = -37.0
+offset_right = -51.0
+offset_bottom = 34.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("1_54dxf")
+theme_override_font_sizes/font_size = 70
+text = "Orpheus"
+horizontal_alignment = 2
+
+[node name="Message" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -539.0
+offset_top = 37.0
+offset_right = -25.0
+offset_bottom = 166.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("1_54dxf")
+theme_override_font_sizes/font_size = 30
+text = "Do not underestimate them, little witch. Darkness festers in their ranks… even a pawn can tip the board."
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="OrpheusSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(120, 4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_x0kc5")
+
+[node name="HeidiSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(37, 4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_0p0oc")
+
+[node name="OliveSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(73, 85)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_gq4t1")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 162.0
+offset_right = 818.0
+offset_bottom = 209.0
+theme_override_fonts/font = ExtResource("1_54dxf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = ExtResource("6_rhi6t")
+theme_override_styles/disabled_mirrored = ExtResource("6_rhi6t")
+theme_override_styles/disabled = ExtResource("6_rhi6t")
+theme_override_styles/hover_pressed_mirrored = ExtResource("6_rhi6t")
+theme_override_styles/hover_pressed = ExtResource("6_rhi6t")
+theme_override_styles/hover_mirrored = ExtResource("6_rhi6t")
+theme_override_styles/hover = ExtResource("6_rhi6t")
+theme_override_styles/pressed_mirrored = ExtResource("6_rhi6t")
+theme_override_styles/pressed = ExtResource("6_rhi6t")
+theme_override_styles/normal_mirrored = ExtResource("6_rhi6t")
+theme_override_styles/normal = ExtResource("6_rhi6t")
+text = "Continue"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

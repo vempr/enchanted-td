@@ -1,6 +1,7 @@
 extends Node2D
 
 signal update # for hud to update
+signal game_win
 
 var MinimeepleScene := preload("res://scenes/enemies/minimeeple.tscn")
 var EepleScene := preload("res://scenes/enemies/eeple.tscn")
@@ -22,7 +23,10 @@ func _on_enemy_died(enemy: GLOBAL.ENEMY) -> void:
 	GLOBAL.enemies_in_wave -= 1
 	
 	if GLOBAL.enemies_in_wave == 0:
-		%NextRoundTimer.start(0.001)
+		if GLOBAL.wave == GLOBAL.MAX_WAVE:
+			game_win.emit()
+		else:
+			%NextRoundTimer.start(0.001)
 	
 	update.emit()
 

@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://bosvouxcyejgi"]
+[gd_scene load_steps=15 format=3 uid="uid://bosvouxcyejgi"]
 
 [ext_resource type="Script" uid="uid://cc2ro3a3c6scl" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="FontFile" uid="uid://cbqimr6q63b3c" path="res://assets/Jersey25-Regular.ttf" id="2_ekxnf"]
 [ext_resource type="StyleBox" uid="uid://bwymuqisxskus" path="res://styles/button.tres" id="3_bqqt6"]
+[ext_resource type="StyleBox" uid="uid://ddc6vgava2m17" path="res://styles/check_button.tres" id="4_lgwnu"]
 [ext_resource type="Texture2D" uid="uid://wlow0ay6hgfx" path="res://assets/art/olive.png" id="4_wu84c"]
 [ext_resource type="Texture2D" uid="uid://beau2g11t6275" path="res://assets/map.png" id="5_8ln24"]
 [ext_resource type="Texture2D" uid="uid://dxa5d22m63i64" path="res://assets/art/goliath.png" id="6_5dd4i"]
@@ -51,6 +52,7 @@ _data = {
 }
 
 [node name="MainMenu" type="Node2D"]
+process_mode = 3
 script = ExtResource("1_l6cm7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -108,12 +110,35 @@ offset_right = 2109.0
 offset_bottom = 674.0
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 30
-text = "Controls:
+text = "Controls (viewable when pausing game):
 - Left click to select tower and view tower/enemy stats
-- [E] to place selected tower, [X] to deselect tower to place
+- [E] to place selected tower, [Q] to deselect tower to place
 - Hover and right click on tower card (bottom right) to view stats
-"
+- [1-5] to quick select tower to place
+- [X] to quick \"retire\" clicked on tower"
 autowrap_mode = 2
+
+[node name="ToggleEasyModeButton" type="CheckButton" parent="CanvasLayer"]
+offset_left = 357.0
+offset_top = 350.0
+offset_right = 744.0
+offset_bottom = 411.0
+size_flags_stretch_ratio = 0.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/focus = ExtResource("4_lgwnu")
+theme_override_styles/disabled_mirrored = ExtResource("4_lgwnu")
+theme_override_styles/disabled = ExtResource("4_lgwnu")
+theme_override_styles/hover_pressed_mirrored = ExtResource("4_lgwnu")
+theme_override_styles/hover_pressed = ExtResource("4_lgwnu")
+theme_override_styles/hover_mirrored = ExtResource("4_lgwnu")
+theme_override_styles/hover = ExtResource("4_lgwnu")
+theme_override_styles/pressed_mirrored = ExtResource("4_lgwnu")
+theme_override_styles/pressed = ExtResource("4_lgwnu")
+theme_override_styles/normal_mirrored = ExtResource("4_lgwnu")
+theme_override_styles/normal = ExtResource("4_lgwnu")
+keep_pressed_outside = true
+text = "Easy Mode (100000 Mana)"
 
 [node name="Boss" type="Sprite2D" parent="."]
 position = Vector2(91, 1031)
@@ -150,7 +175,8 @@ scale = Vector2(0.39, 0.39)
 texture = ExtResource("7_lgwnu")
 
 [node name="Orpheus" type="Sprite2D" parent="."]
-position = Vector2(418, 997)
+position = Vector2(400, 1010)
+rotation = 0.148353
 scale = Vector2(0.31, 0.31)
 texture = ExtResource("9_rcqid")
 
@@ -173,3 +199,4 @@ offset_bottom = 1384.0
 color = Color(0, 0, 0, 0.627451)
 
 [connection signal="pressed" from="CanvasLayer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="toggled" from="CanvasLayer/ToggleEasyModeButton" to="." method="_on_toggle_easy_mode_button_toggled"]
